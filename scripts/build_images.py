@@ -26,3 +26,9 @@ for i, p in enumerate(test.path):
     save(rgb, W / "q" / f"{i}.jpg", 512, 88)
     save(rgb, W / "qt" / f"{i}.jpg", 120, 75)
 print("selesai")
+
+# satu foto penuh (512 px) per motif untuk panel sorotan di bagian atas
+motifs = sorted(train.motif.unique())
+for mi, m in enumerate(motifs):
+    i = train.index[train.motif == m][0]
+    save(core.read_rgb(train.path[i]), W / "m" / f"{mi}.jpg", 512, 86)

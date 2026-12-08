@@ -22,11 +22,23 @@ button{font:inherit;cursor:pointer}
 .hero{background:var(--indigo);color:#E9EAF0;padding:34px 0 28px}
 .hgrid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}
 .hero h1{margin:0;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.05;font-weight:800;letter-spacing:-.025em;color:#fff;max-width:20ch}
-.mosaic{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
-.mosaic button{padding:0;border:0;background:none;aspect-ratio:1;border-radius:4px;overflow:hidden;opacity:0;transform:scale(.85);transition:opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1)}
-.mosaic.in button{opacity:1;transform:none}
-.mosaic button:hover{outline:2px solid #fff;outline-offset:-2px}
+.spot{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#151d33;cursor:zoom-in}
+.spot .kb{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.spot .kb.on{opacity:1}
+.spot .kb img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;will-change:transform}
+.spot .slabel{position:absolute;left:12px;bottom:12px;background:rgba(20,26,44,.8);border-radius:6px;padding:6px 10px;display:flex;gap:10px;align-items:baseline}
+.spot .slabel b{color:#fff;font-size:1rem}
+.spot .slabel span{color:#9AA4BC;font-size:.78rem;font-variant-numeric:tabular-nums}
+.loupe{position:absolute;width:170px;height:170px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 30px rgba(0,0,0,.5);
+  pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s, transform .2s;background-repeat:no-repeat}
+.spot.zoom .loupe{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:6px}
+.mosaic button{padding:0;border:0;background:none;aspect-ratio:1;border-radius:3px;overflow:hidden;position:relative;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+.mosaic.in button{opacity:.5;transform:none}
+.mosaic.in button:hover{opacity:1}
+.mosaic.in button.cur{opacity:1;outline:2px solid #fff;outline-offset:-2px}
 .mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.mosaic .pg{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
 .mcap{font-size:.76rem;color:#7F89A3;margin-top:8px}
 .hero p{margin:14px 0 0;color:#B8C0D3;font-size:1.08rem;line-height:1.5;max-width:58ch}
 .hero .who{margin-top:16px;color:#7F89A3;font-size:.86rem}
@@ -200,7 +212,15 @@ html.video .play, html.video .keys, html.video .mcap{display:none}
   <h1>Mencari motif tenun ikat Sikka dari satu foto</h1>
   <p>Pilih satu foto kain, ubah cahayanya, lalu lihat bagaimana tiga model mencari motif yang sama di antara 258 foto galeri. Koreksi warna Gray-World bisa dinyalakan kapan saja.</p>
   <div class="who">Final Project Temu Kembali Citra, Informatika UMM. Ahmad Hamdan Hamidiy dan Asfa Ahmad.</div>
-</div><div><div class="mosaic" id="mosaic" aria-label="24 motif dalam dataset"></div><div class="mcap">24 motif dalam dataset. Klik satu untuk memakai fotonya sebagai kueri.</div></div></div></header>
+</div><div>
+  <div class="spot" id="spot" role="button" tabindex="0" aria-label="Sorotan motif; klik untuk memakai sebagai kueri">
+    <div class="kb"><img alt=""></div><div class="kb"><img alt=""></div>
+    <div class="loupe" id="loupe"></div>
+    <div class="slabel"><b id="spotName"></b><span id="spotIdx"></span></div>
+  </div>
+  <div class="mosaic" id="mosaic" aria-label="24 motif dalam dataset"></div>
+  <div class="mcap">Arahkan kursor ke foto untuk melihat detail tenunnya. Klik untuk memakainya sebagai kueri.</div>
+</div></div></header>
 <div class="ikat"></div>
 
 <section class="picker"><div class="wrap">
@@ -391,17 +411,75 @@ function init(){
   $("#foot").innerHTML = `<b>Dataset.</b> I. D. Reja, <i>Motif-Sikka: A Curated Image Dataset of Traditional Sikka Ikat Weaving Motifs for Textile Pattern Analysis</i>, Mendeley Data V3, 2025, doi:10.17632/b2k52v9mkc.3 (CC BY 4.0). 432 foto dan 24 motif: 258 galeri, 88 validasi, 86 kueri uji.<br>
     <b>Model.</b> M1 histogram HSV 16×4×4. M2 ResNet-18 bobot ImageNet. M3 ResNet-18 fine-tuned, checkpoint epoch ${D.ckpt.epoch} (mAP validasi ${fmt(D.ckpt.val_mAP)}). Fitur dinormalisasi L2 dan diurutkan dengan cosine similarity. Semua angka di halaman ini dihitung dengan pipeline penelitian.<br>
     <b>Tim.</b> Ahmad Hamdan Hamidiy (202310370311194) dan Asfa Ahmad (202310370311203). Dosen: Dr. Ir. Agus Eko Minarno. Informatika, Universitas Muhammadiyah Malang.`;
-  // mosaik 24 motif
+  // sorotan motif (Ken Burns) + indeks 24 motif
   const firstOf = D.motifs.map((_, mi) => D.gallery.findIndex(g => g[0] === mi));
-  $("#mosaic").innerHTML = firstOf.map((g, mi) => `<button data-mi="${mi}" title="${D.motifs[mi]}" style="transition-delay:${mi*28}ms"><img src="img/g/${g}.jpg" alt="${D.motifs[mi]}"></button>`).join("");
+  $("#mosaic").innerHTML = firstOf.map((g, mi) => `<button data-mi="${mi}" title="${D.motifs[mi]}" style="transition-delay:${mi*25}ms"><img src="img/g/${g}.jpg" alt="${D.motifs[mi]}"><i class="pg"></i></button>`).join("");
   requestAnimationFrame(() => requestAnimationFrame(() => $("#mosaic").classList.add("in")));
-  $("#mosaic").onclick = e => { const b = e.target.closest("button"); if (!b) return; const mi = +b.dataset.mi;
-    const qi = D.queries.findIndex(q => q[1] === mi); if (qi < 0) return; stopPlay();
-    $("#motifSel").value = mi; buildStrip(); pickQuery(qi, true); };
+  $("#mosaic").onclick = e => { const b = e.target.closest("button"); if (b) spotShow(+b.dataset.mi); };
+  $("#spot").onclick = () => useMotif(spot.i);
+  $("#spot").onkeydown = e => { if (e.key === "Enter") useMotif(spot.i); };
+  const sp = $("#spot"), lp = $("#loupe");
+  sp.addEventListener("pointermove", e => {
+    const r = sp.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, Z = 2.4, R = 85;
+    sp.classList.add("zoom"); spotPause(true);
+    lp.style.left = x + "px"; lp.style.top = y + "px";
+    // pakai kotak gambar yang sedang tampil (sudah termasuk zoom Ken Burns) agar detail di kaca pembesar tepat di bawah kursor
+    const ir = document.querySelectorAll("#spot .kb")[spot.layer].querySelector("img").getBoundingClientRect();
+    const side = Math.max(ir.width, ir.height), ix = ir.left + (ir.width - side) / 2, iy = ir.top + (ir.height - side) / 2;
+    const u = (e.clientX - ix) / side, v = (e.clientY - iy) / side, bs = side * Z;
+    lp.style.backgroundImage = `url(img/m/${spot.i}.jpg)`;
+    lp.style.backgroundSize = `${bs}px ${bs}px`;
+    lp.style.backgroundPosition = `${R - u * bs}px ${R - v * bs}px`;
+  });
+  sp.addEventListener("pointerleave", () => { sp.classList.remove("zoom"); spotPause(false); });
+  for (let mi = 0; mi < D.motifs.length; mi++) { const im = new Image(); im.src = `img/m/${mi}.jpg`; }
+  spotShow(0);
   window.__ready = true;
   buildStrip();
   if (VIDEO) armVideo();
   drawChart();
+}
+
+
+// ---------------------------------------------------------------- sorotan motif
+const spot = {i:0, layer:0, timer:null, paused:false, anim:null, prog:null};
+const SPOT_MS = 3600;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function spotShow(mi){
+  spot.i = mi % D.motifs.length;
+  const layers = document.querySelectorAll("#spot .kb"); spot.layer ^= 1;
+  const L = layers[spot.layer], img = L.querySelector("img");
+  img.src = `img/m/${spot.i}.jpg`; img.alt = D.motifs[spot.i];
+  layers.forEach((x, k) => x.classList.toggle("on", k === spot.layer));
+  $("#spotName").textContent = D.motifs[spot.i];
+  $("#spotIdx").textContent = `motif ${spot.i + 1} dari ${D.motifs.length}`;
+  document.querySelectorAll("#mosaic button").forEach((b, k) => b.classList.toggle("cur", k === spot.i));
+  if (!reduceMotion){
+    // geser + zoom pelan ke arah yang berbeda tiap motif
+    const d = [[-6,-4],[6,-3],[-5,5],[5,4]][spot.i % 4];
+    if (spot.anim) spot.anim.cancel();
+    spot.anim = img.animate([{transform:"scale(1.04) translate(0,0)"}, {transform:`scale(1.32) translate(${d[0]}%,${d[1]}%)`}],
+                            {duration: SPOT_MS + 1200, easing:"linear", fill:"forwards"});
+    if (spot.paused) spot.anim.pause();
+    if (spot.prog) spot.prog.cancel();
+    const pg = document.querySelector(`#mosaic button[data-mi="${spot.i}"] .pg`);
+    spot.prog = pg.animate([{transform:"scaleX(0)"}, {transform:"scaleX(1)"}], {duration: SPOT_MS, easing:"linear"});
+    if (spot.paused) spot.prog.pause();
+  }
+  clearTimeout(spot.timer);
+  if (!spot.paused) spot.timer = setTimeout(() => spotShow(spot.i + 1), SPOT_MS);
+}
+function spotPause(p){
+  if (p === spot.paused) return; spot.paused = p;
+  if (p){ clearTimeout(spot.timer); spot.anim && spot.anim.pause(); spot.prog && spot.prog.pause(); }
+  else { spot.anim && spot.anim.play(); spot.prog && spot.prog.play();
+    const left = spot.prog ? SPOT_MS - (spot.prog.currentTime || 0) : SPOT_MS;
+    spot.timer = setTimeout(() => spotShow(spot.i + 1), Math.max(300, left)); }
+}
+function useMotif(mi){
+  const qi = D.queries.findIndex(q => q[1] === mi); if (qi < 0) return; stopPlay();
+  $("#motifSel").value = mi; buildStrip(); pickQuery(qi, true);
+  document.querySelector(".picker").scrollIntoView({behavior:"smooth"});
 }
 
 // ---------------------------------------------------------------- strip kueri
@@ -592,6 +670,13 @@ function sweep(dur){
     const [a, va] = keys[i], [b, vb] = keys[i+1], u = (k-a)/(b-a), e = u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2;
     cmp.style.setProperty("--cut", (va + (vb-va)*e) + "%"); k < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
 }
+function loupeTour(dur){
+  const sp = $("#spot"), r = sp.getBoundingClientRect(), t0 = performance.now();
+  const path = t => [r.left + r.width * (.25 + .5 * t), r.top + r.height * (.5 + .22 * Math.sin(t * Math.PI * 2))];
+  return new Promise(res => { const st = t => { const k = Math.min((t - t0) / dur, 1), [x, y] = path(k);
+    sp.dispatchEvent(new PointerEvent("pointermove", {clientX:x, clientY:y, bubbles:true}));
+    if (k < 1) requestAnimationFrame(st); else { sp.dispatchEvent(new PointerEvent("pointerleave")); res(); } }; requestAnimationFrame(st); });
+}
 function armVideo(){
   if (armed) return; armed = true;
   card("startCard", true);
@@ -610,11 +695,12 @@ async function runTour(){
     $("#motifSel").value = -1; buildStrip(); pickQuery(SHOWCASE[0] ?? 0, true); setCond("asli", false);
     $("#compare").style.setProperty("--cut", "50%"); scroller().scrollTop = 0;
     card("introCard", true); card("startCard", false);
-    await wait(4500);
+    await wait(4000);
     $("#mosaic").classList.remove("in");
     card("introCard", false); await wait(250);
     $("#mosaic").classList.add("in"); await wait(450);
-    cap("Dataset Motif-Sikka: 24 motif tenun ikat dari Flores, 432 foto."); await wait(3600);
+    cap("Dataset Motif-Sikka: 24 motif tenun ikat dari Flores, 432 foto."); await wait(1600);
+    cap("Setiap motif bisa diperbesar untuk melihat detail tenunnya."); await loupeTour(3200); if (!alive()) throw "stop";
     cap("Satu foto kain dipilih sebagai kueri.");
     await scrollToY(yOf(document.querySelector(".picker")) - 10, 1100); await wait(1600);
     cap("Kiri foto asli, kanan foto yang dilihat model.");
