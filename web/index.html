@@ -307,6 +307,25 @@ new ResizeObserver(sendHeight).observe(document.body);
 window.addEventListener("resize", sendHeight);
 try { window.parent.addEventListener("resize", sendHeight); } catch (e) {}
 
+
+// ---------------------------------------------------------------- sembunyikan badge Streamlit Cloud di halaman luar
+function hideCloudChrome(){
+  let d; try { d = window.top.document; d.body; } catch (e) { return; }
+  if (!d.getElementById("sikka-hide")){
+    const st = d.createElement("style"); st.id = "sikka-hide";
+    st.textContent = '[class*="viewerBadge"],[class*="_profileContainer"],[class*="_profilePreview"],[class*="_badge"],a[href*="streamlit.io"]{display:none!important}';
+    d.head.appendChild(st);
+  }
+  d.querySelectorAll("body *").forEach(el => {
+    if (el.tagName === "IFRAME" || el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.querySelector("iframe")) return;
+    const pos = getComputedStyle(el).position;
+    if (pos !== "fixed" && pos !== "absolute") return;
+    if (!VIDEO && /Manage app/i.test(el.innerText || "")) return;  // tombol pemilik tetap ada di mode biasa
+    el.style.setProperty("display", "none", "important");
+  });
+}
+let hideRuns = 0; const hideTimer = setInterval(() => { hideCloudChrome(); if (++hideRuns > 20) clearInterval(hideTimer); }, 500);
+
 // ---------------------------------------------------------------- konstanta
 const MODELS = [
   {k:"M1", name:"Histogram HSV", sub:"warna saja, 256 dimensi", c:getComputedStyle(document.documentElement).getPropertyValue("--m1").trim(), dc:"#A9772F"},
