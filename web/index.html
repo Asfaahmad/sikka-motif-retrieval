@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1F2B47; --indigo-2:#2A3858; --indigo-3:#3A4A6E; --mengkudu:#8A2B23; --mengkudu-2:#B4442F;
+  --soga:#A9772F; --benang:#FAFAF8; --kain:#EEECE7; --ink:#1C2233; --muted:#5B6274; --ok:#3E9B66;
+  --m1:#C08A3A; --m2:#8796B3; --m3:#D2533E;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--benang);color:var(--ink);font-family:'Schibsted Grotesk',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--soga);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* ---------- hero */
+.hero{background:var(--indigo);color:#E9EAF0;padding:34px 0 28px}
+.hgrid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}
+.hero h1{margin:0;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.05;font-weight:800;letter-spacing:-.025em;color:#fff;max-width:20ch}
+.mosaic{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.mosaic button{padding:0;border:0;background:none;aspect-ratio:1;border-radius:4px;overflow:hidden;opacity:0;transform:scale(.85);transition:opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1)}
+.mosaic.in button{opacity:1;transform:none}
+.mosaic button:hover{outline:2px solid #fff;outline-offset:-2px}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.mcap{font-size:.76rem;color:#7F89A3;margin-top:8px}
+.hero p{margin:14px 0 0;color:#B8C0D3;font-size:1.08rem;line-height:1.5;max-width:58ch}
+.hero .who{margin-top:16px;color:#7F89A3;font-size:.86rem}
+.ikat{height:16px;background-color:var(--indigo);
+  background-image:linear-gradient(135deg,var(--mengkudu) 25%,transparent 25%),linear-gradient(225deg,var(--mengkudu) 25%,transparent 25%),
+  linear-gradient(315deg,var(--soga) 25%,transparent 25%),linear-gradient(45deg,var(--soga) 25%,transparent 25%);
+  background-size:32px 32px;background-position:-16px 0,-16px 0,0 0,0 0}
+
+/* ---------- picker */
+.picker{background:var(--indigo);padding:18px 0 22px;color:#C9CFDD}
+.picker .row{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.picker h2{margin:0;font-size:1rem;font-weight:700;color:#fff}
+.picker select{background:var(--indigo-2);color:#fff;border:1px solid var(--indigo-3);border-radius:6px;padding:7px 10px;font:inherit;font-size:.9rem}
+.btn-ghost{background:transparent;border:1px solid var(--indigo-3);color:#DDE2EC;border-radius:6px;padding:7px 12px;font-size:.88rem}
+.btn-ghost:hover{border-color:#6D7A99}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--indigo-3) transparent}
+.strip button{flex:0 0 auto;width:74px;padding:0;border:0;background:none;border-radius:5px;position:relative}
+.strip img{width:74px;height:74px;object-fit:cover;border-radius:5px;display:block;opacity:.62;transition:opacity .15s, transform .15s}
+.strip button:hover img{opacity:1}
+.strip button[aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:-3px}
+.strip .tag{display:block;font-size:.68rem;color:#9AA4BC;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.strip button[aria-pressed=true] .tag{color:#fff}
+
+/* ---------- stage */
+.stage{background:var(--indigo);padding:6px 0 40px;color:#DDE2EC}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}
+.compare{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;background:#111}
+.compare canvas{position:absolute;inset:0;width:100%;height:100%}
+.compare .after{clip-path:inset(0 0 0 var(--cut,50%))}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--cut,50%);width:34px;height:34px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);
+  display:grid;place-items:center;color:var(--indigo);font-weight:800;font-size:.8rem;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none}
+.compare .lbl{position:absolute;bottom:10px;font-size:.74rem;font-weight:600;padding:3px 7px;border-radius:4px;background:rgba(20,26,44,.72);color:#fff;pointer-events:none}
+.compare .lbl.l{left:10px}.compare .lbl.r{right:10px}
+.qmeta{font-size:.86rem;color:#AEB6C9;margin:10px 0 0;line-height:1.45}
+.qmeta b{color:#fff}
+
+.ctl{margin-top:18px}
+.ctl .lab{font-size:.82rem;color:#9AA4BC;margin-bottom:7px;display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--indigo-3);background:var(--indigo-2);color:#DDE2EC;border-radius:999px;padding:6px 12px;font-size:.86rem;display:flex;align-items:center;gap:7px;transition:background .15s,border-color .15s}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.chip:hover{border-color:#6D7A99}
+.chip[aria-pressed=true]{background:#fff;color:var(--indigo);border-color:#fff;font-weight:600}
+.switch{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--indigo-2);border:1px solid var(--indigo-3);border-radius:10px;padding:10px 12px;width:100%;text-align:left;color:#DDE2EC}
+.switch .tr{width:42px;height:24px;border-radius:999px;background:#4A5778;position:relative;flex:0 0 auto;transition:background .2s}
+.switch .tr::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch[aria-checked=true] .tr{background:var(--mengkudu-2)}
+.switch[aria-checked=true] .tr::after{transform:translateX(18px)}
+.switch b{display:block;color:#fff;font-size:.92rem}
+.switch span{font-size:.8rem;color:#9AA4BC}
+
+.rgb{margin-top:16px}
+.rgb .ln{display:grid;grid-template-columns:16px 1fr 34px;align-items:center;gap:8px;margin:5px 0;font-size:.78rem;color:#9AA4BC}
+.rgb .tk{height:8px;background:var(--indigo-2);border-radius:4px;position:relative;overflow:visible}
+.rgb .fl{height:100%;border-radius:4px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.rgb .gray{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;opacity:.8;transition:left .45s cubic-bezier(.2,.8,.2,1)}
+.rgb p{font-size:.78rem;color:#8E98B0;margin:6px 0 0;line-height:1.4}
+
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px;margin-top:18px;font-size:.78rem}
+.matrix .h{color:#8E98B0;align-self:end;padding:2px 4px}
+.matrix button{border:1px solid var(--indigo-3);background:transparent;color:#8E98B0;border-radius:6px;padding:8px;text-align:left;transition:all .2s}
+.matrix button b{display:block;font-size:1rem;color:#C3CADB}
+.matrix button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--indigo)}
+.matrix button[aria-pressed=true] b{color:var(--mengkudu)}
+
+.play{margin-top:16px;width:100%;border:0;border-radius:10px;padding:12px;background:var(--mengkudu-2);color:#fff;font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:10px}
+.play:hover{background:#C24F38}
+.play .pr{height:3px;background:rgba(255,255,255,.35);border-radius:2px;flex:1;max-width:120px;overflow:hidden;display:none}
+.play.on .pr{display:block}
+.play .pr i{display:block;height:100%;width:0;background:#fff}
+.keys{font-size:.74rem;color:#7F89A3;margin-top:8px;text-align:center}
+
+/* lanes */
+.lane{background:var(--indigo-2);border-radius:12px;padding:14px 16px 16px;margin-bottom:14px;border:1px solid var(--indigo-3)}
+.lane header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.lane .tag{font-weight:800;font-size:.86rem;color:var(--indigo);background:var(--mc);border-radius:5px;padding:2px 7px}
+.lane .nm{font-weight:600;color:#fff;font-size:1rem}
+.lane .nm small{display:block;color:#8E98B0;font-weight:400;font-size:.78rem}
+.lane .score{margin-left:auto;text-align:right}
+.lane .ap{font-size:1.9rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.lane .ap small{font-size:.75rem;color:#8E98B0;font-weight:500;margin-left:4px}
+.lane .meter{height:5px;background:var(--indigo);border-radius:3px;margin-top:6px;width:150px;overflow:hidden}
+.lane .meter i{display:block;height:100%;background:var(--mc);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lane .cnt{font-size:.78rem;color:#8E98B0;margin-top:4px}
+.hits{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+.hit{position:relative;margin:0;border:0;padding:0;background:none;text-align:left;color:inherit;transition:opacity .35s}
+.hit .im{position:relative;border-radius:7px;overflow:hidden;aspect-ratio:1;background:var(--indigo)}
+.hit img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .35s, opacity .35s, transform .25s}
+.hit:hover img{transform:scale(1.04)}
+.hit .rk{position:absolute;top:6px;left:6px;font-size:.7rem;font-weight:700;background:rgba(20,26,44,.75);color:#fff;border-radius:4px;padding:1px 6px}
+.hit .mk{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.hit.yes .mk{background:var(--ok);color:#fff}
+.hit.no .mk{background:rgba(20,26,44,.8);color:#B3BACB}
+.hit.yes .im{box-shadow:0 0 0 2px var(--ok)}
+.hit.no img{filter:grayscale(.85) brightness(.55)}
+.hit .cap{font-size:.76rem;margin-top:6px;color:#DDE2EC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit.no .cap{color:#7F89A3}
+.hit .cap em{font-style:normal;color:#8E98B0;font-variant-numeric:tabular-nums}
+.hit .same{display:inline-block;font-size:.64rem;background:#fff;color:var(--indigo);border-radius:3px;padding:0 4px;margin-left:4px;font-weight:700}
+.enter{opacity:0}
+
+/* ---------- light sections */
+.sec{padding:48px 0 8px}
+.sec h2{margin:0;font-size:1.65rem;font-weight:800;letter-spacing:-.015em;color:var(--indigo)}
+.sec .lead{margin:8px 0 22px;color:#3A4152;font-size:1.02rem;line-height:1.5;max-width:66ch}
+.toggle{display:inline-flex;border:1px solid #D7D3CB;border-radius:8px;overflow:hidden;margin-bottom:14px}
+.toggle button{border:0;background:#fff;padding:7px 14px;font-size:.86rem;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:var(--indigo);color:#fff}
+.heat{display:grid;grid-template-columns:190px repeat(12,1fr);gap:3px;font-size:.78rem}
+.heat .gh{text-align:center;color:var(--muted);padding:4px 0;font-weight:600}
+.heat .ch{text-align:center;color:var(--muted);padding:2px 0 6px;font-size:.72rem;line-height:1.2}
+.heat .rh{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:.84rem}
+.heat .rh i{width:10px;height:10px;border-radius:2px}
+.heat button{border:0;border-radius:4px;height:44px;font-variant-numeric:tabular-nums;font-size:.78rem;font-weight:600;transition:transform .15s}
+.heat button:hover{transform:scale(1.06)}
+.heat button.cur{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--muted);margin-top:10px}
+.legend .g{width:160px;height:8px;border-radius:4px;background:linear-gradient(90deg,#F1EEE8,var(--mengkudu))}
+
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:var(--indigo);color:#fff;font-size:.8rem;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .12s;white-space:nowrap;transform:translate(-50%,-120%)}
+.lg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.lg button{border:1px solid #D7D3CB;background:#fff;border-radius:999px;padding:5px 12px;font-size:.84rem;display:flex;gap:7px;align-items:center;color:var(--ink)}
+.lg button i{width:10px;height:10px;border-radius:50%}
+.lg button[aria-pressed=false]{opacity:.45}
+.find{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.find div{border-left:3px solid var(--c);padding:2px 0 2px 14px;font-size:.95rem;line-height:1.5;color:#2E3445}
+.find b{color:var(--c);display:block;margin-bottom:2px}
+.foot{border-top:1px solid #DDD9D1;margin-top:44px;padding:18px 0 34px;font-size:.84rem;color:var(--muted);line-height:1.6}
+.foot b{color:var(--ink)}
+
+.detail{display:none;grid-template-columns:120px 120px 1fr;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--indigo-3);align-items:center}
+.detail.on{display:grid}
+.detail img{width:120px;height:120px;object-fit:cover;border-radius:6px}
+.detail p{margin:0 0 4px;font-size:.84rem;color:#C3CADB}.detail p b{color:#fff}.detail .v{font-weight:700;font-size:.95rem}
+
+@media (max-width:980px){.grid,.hgrid{grid-template-columns:1fr}.heat{grid-template-columns:110px repeat(12,1fr)}.find{grid-template-columns:1fr}}
+@media (max-width:640px){.hits{grid-template-columns:repeat(3,1fr)}.hits .hit:nth-child(n+4){display:none}.heat{font-size:.6rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap hgrid"><div>
+  <h1>Mencari motif tenun ikat Sikka dari satu foto</h1>
+  <p>Pilih satu foto kain, ubah cahayanya, lalu lihat bagaimana tiga model mencari motif yang sama di antara 258 foto galeri. Koreksi warna Gray-World bisa dinyalakan kapan saja.</p>
+  <div class="who">Final Project Temu Kembali Citra, Informatika UMM. Ahmad Hamdan Hamidiy dan Asfa Ahmad.</div>
+</div><div><div class="mosaic" id="mosaic" aria-label="24 motif dalam dataset"></div><div class="mcap">24 motif dalam dataset. Klik satu untuk memakai fotonya sebagai kueri.</div></div></div></header>
+<div class="ikat"></div>
+
+<section class="picker"><div class="wrap">
+  <div class="row">
+    <h2>Foto kueri</h2>
+    <select id="motifSel" aria-label="Saring motif"></select>
+    <button class="btn-ghost" id="rand">Acak foto</button>
+  </div>
+  <div class="strip" id="strip" role="list"></div>
+</div></section>
+
+<section class="stage"><div class="wrap grid">
+  <div>
+    <div class="compare" id="compare" aria-label="Geser untuk membandingkan foto asli dan yang dilihat model">
+      <canvas id="cvA" width="512" height="512"></canvas>
+      <canvas id="cvB" class="after" width="512" height="512"></canvas>
+      <div class="bar"></div><div class="knob">⇆</div>
+      <span class="lbl l">Asli</span><span class="lbl r" id="lblR">Dilihat model</span>
+    </div>
+    <p class="qmeta" id="qmeta"></p>
+
+    <div class="ctl">
+      <div class="lab"><span>Cahaya foto kueri</span><span>tombol 1–6</span></div>
+      <div class="chips" id="chips"></div>
+      <button class="switch" id="gw" role="switch" aria-checked="false">
+        <span class="tr"></span><span><b>Koreksi Gray-World</b><span>Menyamakan rata-rata merah, hijau, biru. Tombol G</span></span>
+      </button>
+    </div>
+
+    <div class="rgb" id="rgb">
+      <div class="ln"><span>R</span><div class="tk"><div class="fl" style="background:#D2533E"></div><div class="gray"></div></div><span>0</span></div>
+      <div class="ln"><span>G</span><div class="tk"><div class="fl" style="background:#5FA36F"></div><div class="gray"></div></div><span>0</span></div>
+      <div class="ln"><span>B</span><div class="tk"><div class="fl" style="background:#5B7FD1"></div><div class="gray"></div></div><span>0</span></div>
+      <p>Rata-rata tiap kanal warna pada foto yang dilihat model. Garis putih adalah rata-rata abu-abu yang dituju Gray-World.</p>
+    </div>
+
+    <div class="matrix" id="matrix">
+      <span></span><span class="h">Tanpa Gray-World</span><span class="h">Dengan Gray-World</span>
+      <span class="h">Cahaya asli</span>
+      <button data-s="S1"><b>S1</b>kondisi awal</button><button data-s="S4"><b>S4</b>koreksi saja</button>
+      <span class="h">Cahaya diubah</span>
+      <button data-s="S2"><b>S2</b>cahaya berubah</button><button data-s="S3"><b>S3</b>cahaya + koreksi</button>
+    </div>
+
+    <button class="play" id="play"><span id="playTxt">▶ Putar semua kondisi cahaya</span><span class="pr"><i id="playBar"></i></span></button>
+    <div class="keys">Spasi untuk putar atau berhenti</div>
+  </div>
+
+  <div id="lanes"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Satu kueri di 12 kondisi</h2>
+  <p class="lead" id="heatLead">AP setiap model untuk foto kueri ini pada enam variasi cahaya, tanpa dan dengan Gray-World. Klik satu kotak untuk melihat hasil pencariannya di atas.</p>
+  <div class="toggle" id="heatMode"><button aria-pressed="true" data-m="q">Foto kueri ini</button><button aria-pressed="false" data-m="all">Rata-rata 86 foto uji</button></div>
+  <div class="heat" id="heat"></div>
+  <div class="legend"><span>AP 0</span><span class="g"></span><span>1</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Hasil pada seluruh 86 foto uji</h2>
+  <p class="lead">Fine-tuning menaikkan mAP dari 0,35 menjadi 0,90. Gray-World hanya menolong histogram warna; pada model fine-tuned, koreksi ini justru sedikit menurunkan hasil.</p>
+  <div class="lg" id="lg"></div>
+  <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  <div class="find">
+    <div style="--c:#8A2B23"><b>Fine-tuning paling menentukan</b>M3 unggul di semua skenario dan hanya turun sekitar 0,02 saat cahaya berubah.</div>
+    <div style="--c:#A9772F"><b>Gray-World menolong M1</b>mAP histogram HSV naik 0,03 sampai 0,04 karena warna dinetralkan.</div>
+    <div style="--c:#5C6A84"><b>Tidak perlu untuk model dalam</b>Efeknya tidak bermakna pada M2 dan menurunkan M3, karena foto kain Sikka didominasi warna merah.</div>
+  </div>
+  <div class="foot" id="foot"></div>
+</div></section>
+
+
+<script>
+// ---------------------------------------------------------------- Streamlit component protocol (tanpa npm)
+const ST = (type, data={}) => window.parent.postMessage(Object.assign({isStreamlitMessage:true, type}, data), "*");
+let SHOWCASE = [];
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "streamlit:render" && e.data.args && e.data.args.showcase && !SHOWCASE.length) {
+    SHOWCASE = e.data.args.showcase; if (window.__ready) buildStrip();
+  }
+});
+ST("streamlit:componentReady", {apiVersion:1});
+new ResizeObserver(() => ST("streamlit:setFrameHeight", {height: document.documentElement.scrollHeight})).observe(document.body);
+
+// ---------------------------------------------------------------- konstanta
+const MODELS = [
+  {k:"M1", name:"Histogram HSV", sub:"warna saja, 256 dimensi", c:getComputedStyle(document.documentElement).getPropertyValue("--m1").trim(), dc:"#A9772F"},
+  {k:"M2", name:"ResNet-18 pralatih", sub:"bobot ImageNet, tanpa pelatihan ulang", c:"#8796B3", dc:"#5C6A84"},
+  {k:"M3", name:"ResNet-18 fine-tuned", sub:"dilatih ulang pada 24 motif Sikka", c:"#D2533E", dc:"#8A2B23"},
+];
+const VAR = {asli:["Asli","#ffffff"], gelap_065:["Gelap","#3a3a3a"], terang_135:["Terang","#fff7d6"], gamma_20:["Gamma 2,0","#6b6b6b"],
+             lampu_kuning:["Lampu kuning","#F2C14E"], lampu_biru:["Lampu biru","#6E9BE8"]};
+const CONDTXT = {indoor_morning:"dalam ruangan, pagi", indoor_noon:"dalam ruangan, siang", indoor_night:"dalam ruangan, malam",
+  outdoor_morning:"luar ruangan, pagi", outdoor_noon:"luar ruangan, siang", outdoor_night:"luar ruangan, malam"};
+const K = 5;
+const fmt = (x,d=3) => x.toFixed(d).replace(".", ",");
+const $ = s => document.querySelector(s);
+const scen = (v, gw) => v === "asli" ? (gw ? "S4" : "S1") : (gw ? "S3" : "S2");
+
+let D, state = {q:0, v:"asli", gw:false, heat:"q"}, srcPixels = null, playing = null;
+
+// ---------------------------------------------------------------- data
+fetch("data/results.json").then(r => r.json()).then(d => { D = d; init(); });
+
+function condIndex(v, gw){ return D.conds.findIndex(c => c[0] === v && c[1] === (gw?1:0)); }
+
+function init(){
+  // pilihan motif
+  const sel = $("#motifSel");
+  sel.innerHTML = `<option value="-1">Semua motif (86 foto)</option>` +
+    D.motifs.map((m,i) => `<option value="${i}">${m}</option>`).filter((_,i)=>D.queries.some(q=>q[1]===i)).join("");
+  sel.onchange = buildStrip;
+  $("#rand").onclick = () => { stopPlay(); pickQuery(Math.floor(Math.random()*D.queries.length), true); };
+  // tombol cahaya
+  $("#chips").innerHTML = D.variants.map((v,i) => `<button class="chip" data-v="${v}" aria-pressed="false"><i style="background:${VAR[v][1]}"></i>${VAR[v][0]}</button>`).join("");
+  $("#chips").onclick = e => { const b = e.target.closest(".chip"); if (b){ stopPlay(); setCond(b.dataset.v, state.gw); } };
+  $("#gw").onclick = () => { stopPlay(); setCond(state.v, !state.gw); };
+  $("#matrix").onclick = e => { const b = e.target.closest("button"); if (!b) return; stopPlay();
+    const s = b.dataset.s, changed = s === "S2" || s === "S3";
+    setCond(changed ? (state.v === "asli" ? "lampu_kuning" : state.v) : "asli", s === "S3" || s === "S4"); };
+  $("#play").onclick = () => playing ? stopPlay() : startPlay();
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "SELECT") return;
+    if (e.key >= "1" && e.key <= "6"){ stopPlay(); setCond(D.variants[+e.key-1], state.gw); }
+    else if (e.key.toLowerCase() === "g"){ stopPlay(); setCond(state.v, !state.gw); }
+    else if (e.key === " "){ e.preventDefault(); playing ? stopPlay() : startPlay(); }
+    else if (e.key === "Escape") document.querySelectorAll(".detail").forEach(d => d.classList.remove("on"));
+  });
+  // pembanding geser
+  const cmp = $("#compare");
+  const drag = e => { const r = cmp.getBoundingClientRect(); const x = Math.min(Math.max((e.clientX - r.left)/r.width, .02), .98); cmp.style.setProperty("--cut", (x*100)+"%"); };
+  cmp.addEventListener("pointerdown", e => { cmp.setPointerCapture(e.pointerId); drag(e); cmp.onpointermove = drag; });
+  cmp.addEventListener("pointerup", () => cmp.onpointermove = null);
+  // jalur model
+  $("#lanes").innerHTML = MODELS.map(m => `
+    <section class="lane" style="--mc:${m.c}" id="lane-${m.k}">
+      <header><span class="tag">${m.k}</span><div class="nm">${m.name}<small>${m.sub}</small></div>
+        <div class="score"><div class="ap"><span class="v">0,000</span><small>AP</small></div><div class="meter"><i></i></div><div class="cnt"></div></div>
+      </header><div class="hits"></div><div class="detail"></div></section>`).join("");
+  $("#lanes").onclick = e => { const h = e.target.closest(".hit"); if (h) openLB(h.dataset.m, +h.dataset.g, +h.dataset.r); };
+  $("#heatMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; state.heat = b.dataset.m;
+    [...$("#heatMode").children].forEach(x => x.setAttribute("aria-pressed", x === b)); drawHeat(); };
+  $("#heat").onclick = e => { const b = e.target.closest("button"); if (!b) return; stopPlay(); setCond(b.dataset.v, b.dataset.gw === "1");
+    document.querySelector(".stage").scrollIntoView({behavior:"smooth"}); };
+  $("#foot").innerHTML = `<b>Dataset.</b> I. D. Reja, <i>Motif-Sikka: A Curated Image Dataset of Traditional Sikka Ikat Weaving Motifs for Textile Pattern Analysis</i>, Mendeley Data V3, 2025, doi:10.17632/b2k52v9mkc.3 (CC BY 4.0). 432 foto dan 24 motif: 258 galeri, 88 validasi, 86 kueri uji.<br>
+    <b>Model.</b> M1 histogram HSV 16×4×4. M2 ResNet-18 bobot ImageNet. M3 ResNet-18 fine-tuned, checkpoint epoch ${D.ckpt.epoch} (mAP validasi ${fmt(D.ckpt.val_mAP)}). Fitur dinormalisasi L2 dan diurutkan dengan cosine similarity. Semua angka di halaman ini dihitung dengan pipeline penelitian.<br>
+    <b>Tim.</b> Ahmad Hamdan Hamidiy (202310370311194) dan Asfa Ahmad (202310370311203). Dosen: Dr. Ir. Agus Eko Minarno. Informatika, Universitas Muhammadiyah Malang.`;
+  // mosaik 24 motif
+  const firstOf = D.motifs.map((_, mi) => D.gallery.findIndex(g => g[0] === mi));
+  $("#mosaic").innerHTML = firstOf.map((g, mi) => `<button data-mi="${mi}" title="${D.motifs[mi]}" style="transition-delay:${mi*28}ms"><img src="img/g/${g}.jpg" alt="${D.motifs[mi]}"></button>`).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => $("#mosaic").classList.add("in")));
+  $("#mosaic").onclick = e => { const b = e.target.closest("button"); if (!b) return; const mi = +b.dataset.mi;
+    const qi = D.queries.findIndex(q => q[1] === mi); if (qi < 0) return; stopPlay();
+    $("#motifSel").value = mi; buildStrip(); pickQuery(qi, true); };
+  window.__ready = true;
+  buildStrip();
+  drawChart();
+}
+
+// ---------------------------------------------------------------- strip kueri
+function buildStrip(){
+  const f = +$("#motifSel").value;
+  let ids = D.queries.map((_,i)=>i).filter(i => f < 0 || D.queries[i][1] === f);
+  if (f < 0 && SHOWCASE.length) ids = [...SHOWCASE, ...ids.filter(i => !SHOWCASE.includes(i))];
+  $("#strip").innerHTML = ids.map(i => `<button role="listitem" data-q="${i}" aria-pressed="${i===state.q}" title="${D.motifs[D.queries[i][1]]}">
+      <img src="img/qt/${i}.jpg" alt="${D.motifs[D.queries[i][1]]}" loading="lazy"><span class="tag">${D.motifs[D.queries[i][1]]}</span></button>`).join("");
+  $("#strip").onclick = e => { const b = e.target.closest("button"); if (b){ stopPlay(); pickQuery(+b.dataset.q); } };
+  if (!srcPixels) pickQuery(ids[0]);
+}
+
+function pickQuery(i, scroll){
+  state.q = i;
+  document.querySelectorAll("#strip button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.q === i));
+  if (scroll){ const b = document.querySelector(`#strip button[data-q="${i}"]`); if (b) b.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"}); }
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = 512;
+    const x = c.getContext("2d"); x.drawImage(img, 0, 0, 512, 512);
+    srcPixels = x.getImageData(0, 0, 512, 512);
+    $("#cvA").getContext("2d").putImageData(srcPixels, 0, 0);
+    const q = D.queries[i];
+    $("#qmeta").innerHTML = `Motif <b>${D.motifs[q[1]]}</b>, foto ${CONDTXT[q[3]]}. ${q[4] ? "Kain fisik yang sama juga difoto di galeri." : "Kain baru: kain ini tidak ada di galeri."}`;
+    render(true);
+  };
+  img.src = `img/q/${i}.jpg`;
+}
+
+// ---------------------------------------------------------------- olah citra (sama dengan core.lighting + core.gray_world)
+function processPixels(src, v, gw){
+  const out = new ImageData(new Uint8ClampedArray(src.data), src.width, src.height), a = out.data, n = a.length;
+  const mul = {gelap_065:[.65,.65,.65], terang_135:[1.35,1.35,1.35], lampu_kuning:[1.15,1,.75], lampu_biru:[.8,1,1.2]}[v];
+  if (mul) for (let p=0; p<n; p+=4){ a[p]*=mul[0]; a[p+1]*=mul[1]; a[p+2]*=mul[2]; }
+  else if (v === "gamma_20") for (let p=0; p<n; p+=4){ a[p]=a[p]*a[p]/255; a[p+1]=a[p+1]*a[p+1]/255; a[p+2]=a[p+2]*a[p+2]/255; }
+  let m = means(out);
+  if (gw){ const g = (m[0]+m[1]+m[2])/3, s = m.map(x => g/Math.max(x,1e-6));
+    for (let p=0; p<n; p+=4){ a[p]*=s[0]; a[p+1]*=s[1]; a[p+2]*=s[2]; } m = means(out); }
+  return [out, m];
+}
+function means(im){ const a = im.data; let r=0,g=0,b=0; for (let p=0; p<a.length; p+=4){ r+=a[p]; g+=a[p+1]; b+=a[p+2]; } const k = a.length/4; return [r/k, g/k, b/k]; }
+
+// ---------------------------------------------------------------- render utama
+function setCond(v, gw){ state.v = v; state.gw = gw; render(false); }
+
+function render(newQuery){
+  if (!srcPixels) return;
+  const [im, m] = processPixels(srcPixels, state.v, state.gw);
+  $("#cvB").getContext("2d").putImageData(im, 0, 0);
+  $("#lblR").textContent = "Dilihat model: " + VAR[state.v][0].toLowerCase() + (state.gw ? " + Gray-World" : "");
+  const g = (m[0]+m[1]+m[2])/3;
+  document.querySelectorAll("#rgb .ln").forEach((ln, i) => {
+    ln.querySelector(".fl").style.width = (m[i]/255*100) + "%";
+    ln.querySelector(".gray").style.left = (g/255*100) + "%";
+    ln.lastElementChild.textContent = Math.round(m[i]);
+  });
+  document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state.v));
+  $("#gw").setAttribute("aria-checked", state.gw);
+  const s = scen(state.v, state.gw);
+  document.querySelectorAll("#matrix button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
+  const ci = condIndex(state.v, state.gw), qm = D.queries[state.q][1], qk = D.queries[state.q][2];
+  MODELS.forEach(mo => {
+    const [ap, idx, sc] = D.res[mo.k][state.q][ci];
+    const lane = $("#lane-" + mo.k);
+    tween(lane.querySelector(".ap .v"), ap);
+    lane.querySelector(".meter i").style.width = (ap*100) + "%";
+    const ok = idx.slice(0,K).filter(g => D.gallery[g][0] === qm).length;
+    lane.querySelector(".cnt").textContent = `${ok} dari ${K} teratas benar`;
+    flip(lane.querySelector(".hits"), idx.slice(0,K).map((g, r) => ({g, r, s:sc[r], yes:D.gallery[g][0] === qm, same:D.gallery[g][1] === qk})), mo.k, newQuery);
+  });
+  document.querySelectorAll(".detail").forEach(d => d.classList.remove("on"));
+  drawHeat();
+}
+
+function tween(el, to){
+  const from = parseFloat((el.dataset.v || "0")), t0 = performance.now(), dur = 550;
+  el.dataset.v = to;
+  const step = t => { const k = Math.min((t-t0)/dur, 1), e = 1 - Math.pow(1-k, 3); el.textContent = fmt(from + (to-from)*e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function flip(box, items, mk, reset){
+  const old = new Map([...box.children].map(c => [c.dataset.g, [c, c.getBoundingClientRect()]]));
+  if (reset) { box.innerHTML = ""; old.clear(); }
+  const frag = [];
+  items.forEach(it => {
+    let el = old.has(String(it.g)) ? old.get(String(it.g))[0] : null;
+    if (!el){
+      el = document.createElement("button"); el.className = "hit enter"; el.dataset.g = it.g;
+      el.innerHTML = `<div class="im"><img src="img/g/${it.g}.jpg" alt=""><span class="rk"></span><span class="mk"></span></div><div class="cap"></div>`;
+    }
+    el.dataset.m = mk; el.dataset.r = it.r;
+    el.classList.toggle("yes", it.yes); el.classList.toggle("no", !it.yes);
+    el.querySelector(".rk").textContent = "#" + (it.r+1);
+    el.querySelector(".mk").textContent = it.yes ? "✓" : "✕";
+    el.querySelector("img").alt = D.motifs[D.gallery[it.g][0]];
+    el.querySelector(".cap").innerHTML = `${D.motifs[D.gallery[it.g][0]]}${it.same ? '<span class="same">kain sama</span>' : ""}<br><em>skor ${fmt(it.s)}</em>`;
+    frag.push(el);
+  });
+  const keep = new Set(items.map(i => String(i.g)));
+  old.forEach(([el], g) => { if (!keep.has(g)) el.remove(); });
+  frag.forEach(el => box.appendChild(el));
+  frag.forEach(el => {
+    const o = old.get(el.dataset.g);
+    if (o){ const r = el.getBoundingClientRect(), dx = o[1].left - r.left, dy = o[1].top - r.top;
+      if (dx || dy){ el.style.transition = "none"; el.style.transform = `translate(${dx}px,${dy}px)`;
+        requestAnimationFrame(() => { el.style.transition = "transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s"; el.style.transform = ""; }); } }
+    else requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("enter")));
+  });
+}
+
+// ---------------------------------------------------------------- putar otomatis
+function startPlay(){
+  const seq = []; [false, true].forEach(gw => D.variants.forEach(v => seq.push([v, gw])));
+  let i = 0; const dur = 1700;
+  $("#play").classList.add("on"); $("#playTxt").textContent = "❚❚ Berhenti";
+  const tick = () => { const [v, gw] = seq[i % seq.length]; setCond(v, gw); i++;
+    const bar = $("#playBar"); bar.style.transition = "none"; bar.style.width = (i/seq.length*100 % 100.01) + "%"; };
+  tick(); playing = setInterval(() => { if (i >= seq.length){ stopPlay(); return; } tick(); }, dur);
+}
+function stopPlay(){ if (!playing) return; clearInterval(playing); playing = null; $("#play").classList.remove("on"); $("#playTxt").textContent = "▶ Putar semua kondisi cahaya"; }
+
+// ---------------------------------------------------------------- heatmap 12 kondisi
+function heatColor(ap){ const a=[241,238,232], b=[138,43,35]; return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*ap)).join(",")})`; }
+function drawHeat(){
+  if (!D) return;
+  const all = state.heat === "all";
+  $("#heatLead").textContent = all ? "mAP setiap model, dirata-rata dari 86 foto uji, pada enam variasi cahaya tanpa dan dengan Gray-World. Klik satu kotak untuk memakai kondisi itu di atas."
+                                   : "AP setiap model untuk foto kueri yang sedang dipilih, pada enam variasi cahaya tanpa dan dengan Gray-World. Klik satu kotak untuk melihat hasil pencariannya di atas.";
+  const cur = condIndex(state.v, state.gw);
+  let h = `<span></span><span class="gh" style="grid-column:span 6">Tanpa Gray-World</span><span class="gh" style="grid-column:span 6">Dengan Gray-World</span><span></span>`;
+  D.conds.forEach(c => h += `<span class="ch">${VAR[c[0]][0]}</span>`);
+  MODELS.forEach(m => {
+    h += `<span class="rh"><i style="background:${m.dc}"></i>${m.k} ${m.name}</span>`;
+    D.conds.forEach((c, ci) => {
+      const ap = all ? D.res[m.k].reduce((s,q)=>s+q[ci][0],0)/D.res[m.k].length : D.res[m.k][state.q][ci][0];
+      h += `<button class="${ci===cur?"cur":""}" data-v="${c[0]}" data-gw="${c[1]}" style="background:${heatColor(ap)};color:${ap>.5?"#fff":"#2E3445"}" title="${m.k}, ${VAR[c[0]][0]}${c[1]?" + Gray-World":""}: ${fmt(ap)}">${fmt(ap,2)}</button>`;
+    });
+  });
+  $("#heat").innerHTML = h;
+}
+
+// ---------------------------------------------------------------- grafik S1–S4
+function drawChart(){
+  const S = ["S1","S2","S3","S4"], SL = {S1:"Cahaya asli", S2:"Cahaya diubah", S3:"Diubah + Gray-World", S4:"Asli + Gray-World"};
+  const val = {}; MODELS.forEach(m => { val[m.k] = S.map(s => { const cis = D.conds.map((c,i)=>[c,i]).filter(([c])=>scen(c[0], !!c[1])===s).map(([,i])=>i);
+    let t=0,n=0; D.res[m.k].forEach(q => cis.forEach(ci => { t+=q[ci][0]; n++; })); return t/n; }); });
+  const W=1000,H=330,L=48,R=20,T=24,B=46, x = i => L + (W-L-R)*(i+.5)/4, y = v => T + (H-T-B)*(1-v);
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="mAP tiga model pada skenario S1 sampai S4">`;
+  [0,.25,.5,.75,1].forEach(t => g += `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#E4E0D8"/><text x="${L-10}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="#7A8090">${fmt(t,2)}</text>`);
+  S.forEach((s,i) => g += `<text x="${x(i)}" y="${H-22}" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2233">${s}</text><text x="${x(i)}" y="${H-5}" text-anchor="middle" font-size="12" fill="#7A8090">${SL[s]}</text>`);
+  MODELS.forEach(m => {
+    const pts = val[m.k].map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+    g += `<g class="series" data-k="${m.k}"><polyline points="${pts}" fill="none" stroke="${m.dc}" stroke-width="3" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="ln"/>`;
+    val[m.k].forEach((v,i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="${m.dc}" data-t="${m.k} ${m.name}, ${S[i]}: mAP ${fmt(v)}"/><text x="${x(i)}" y="${y(v)-12}" text-anchor="middle" font-size="12" font-weight="700" fill="${m.dc}">${fmt(v,2)}</text>`);
+    g += `</g>`;
+  });
+  $("#chart").insertAdjacentHTML("afterbegin", g + "</svg>");
+  $("#lg").innerHTML = MODELS.map(m => `<button aria-pressed="true" data-k="${m.k}"><i style="background:${m.dc}"></i>${m.k} ${m.name}</button>`).join("");
+  $("#lg").onclick = e => { const b = e.target.closest("button"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", on); document.querySelector(`.series[data-k="${b.dataset.k}"]`).style.display = on ? "" : "none"; };
+  const tip = $("#tip"), ch = $("#chart");
+  ch.addEventListener("mousemove", e => { const c = e.target.closest("circle"); if (!c){ tip.style.opacity = 0; return; }
+    const r = ch.getBoundingClientRect(); tip.textContent = c.dataset.t; tip.style.left = (e.clientX - r.left) + "px"; tip.style.top = (e.clientY - r.top) + "px"; tip.style.opacity = 1; });
+  // garis digambar sekali saat grafik terlihat
+  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting){ document.querySelectorAll(".chart .ln").forEach((l,i) => {
+      l.style.transition = `stroke-dashoffset 1.1s ${i*.15}s cubic-bezier(.3,.7,.2,1)`; l.style.strokeDashoffset = 0; }); ob.disconnect(); } }, {threshold:.3}).observe(ch);
+}
+
+// ---------------------------------------------------------------- lightbox
+function openLB(mk, g, r){
+  const q = D.queries[state.q], gm = D.gallery[g], ci = condIndex(state.v, state.gw), sc = D.res[mk][state.q][ci][2][r];
+  const box = document.querySelector(`#lane-${mk} .detail`), ok = gm[0] === q[1];
+  if (box.classList.contains("on") && box.dataset.g == g){ box.classList.remove("on"); return; }
+  box.dataset.g = g;
+  box.innerHTML = `<img src="img/q/${state.q}.jpg" alt="kueri"><img src="img/g/${g}.jpg" alt="hasil">
+    <div><p class="v" style="color:${ok ? "#7BD39E" : "#F08A78"}">${ok ? "Motif sama, hasil benar" : "Motif berbeda, hasil salah"}</p>
+    <p>Kueri <b>${D.motifs[q[1]]}</b> dibandingkan dengan hasil #${r+1} <b>${D.motifs[gm[0]]}</b>.</p>
+    <p>Skor kemiripan ${fmt(sc)}${gm[1]===q[2] ? ". Ini foto lain dari kain fisik yang sama." : "."}</p></div>`;
+  box.classList.add("on");
+}
+</script>
+</body>
+</html>
