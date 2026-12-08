@@ -39,7 +39,16 @@ sikka = components.declare_component("sikka_demo", path=str(Path(__file__).paren
 manifest = core.load_manifest()
 test = manifest[manifest.subset == "test"].reset_index(drop=True)
 showcase_ids = [int(test.index[test.relative_path == p][0]) for p in SHOWCASE]
-sikka(showcase=showcase_ids, key="demo", default=None)
+VIDEO = st.query_params.get("video") in ("1", "true", "ya")
+if VIDEO:  # mode video: satu layar penuh, tanpa bagian unggah, tanpa scroll di halaman Streamlit
+    st.markdown("""<style>
+    [data-testid="stMainBlockContainer"], .block-container {padding:0 !important;}
+    [data-testid="stAppViewContainer"], [data-testid="stMain"], section.main {overflow:hidden !important;}
+    iframe[src*="sikka_demo"] {position:fixed !important; inset:0; width:100vw !important; height:100vh !important; z-index:999990;}
+    </style>""", unsafe_allow_html=True)
+sikka(showcase=showcase_ids, video=VIDEO, key="demo", default=None)
+if VIDEO:
+    st.stop()
 
 
 # ------------------------------------------------------------------ coba foto sendiri (model berjalan langsung)
