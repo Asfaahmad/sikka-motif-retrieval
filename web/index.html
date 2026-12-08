@@ -324,7 +324,9 @@ function hideCloudChrome(){
     el.style.setProperty("display", "none", "important");
   });
 }
-let hideRuns = 0; const hideTimer = setInterval(() => { hideCloudChrome(); if (++hideRuns > 20) clearInterval(hideTimer); }, 500);
+hideCloudChrome();
+try { new MutationObserver(() => hideCloudChrome()).observe(window.top.document.body, {childList:true, subtree:true}); } catch (e) {}
+setTimeout(hideCloudChrome, 3000);
 
 // ---------------------------------------------------------------- konstanta
 const MODELS = [
