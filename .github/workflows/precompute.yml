@@ -1,0 +1,22 @@
+name: Hitung hasil untuk web interaktif
+on:
+  workflow_dispatch:
+  push:
+    paths: ["scripts/precompute.py", "core.py"]
+permissions:
+  contents: write
+jobs:
+  precompute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - run: python scripts/precompute.py
+      - run: |
+          git config user.name "Asfaahmad"
+          git config user.email "asfaahmad007@gmail.com"
+          git add web/data/results.json
+          git commit -m "Perbarui hasil peringkat untuk web interaktif" || echo "tidak ada perubahan"
+          git push
