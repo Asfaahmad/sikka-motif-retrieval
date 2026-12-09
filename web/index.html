@@ -474,7 +474,7 @@ footer.wrap{padding-bottom:10px}
 
 
 <div class="card" id="startCard"><div class="in"><h2 class="ct" style="font-size:2rem">Mode video siap</h2>
-  <p>Mulai rekam layar, lalu tekan Enter atau klik di mana saja. Tur berjalan sekitar 60 detik. Tekan R untuk mengulang.</p></div></div>
+  <p>Mulai rekam layar, lalu tekan Enter atau klik di mana saja. Tur berjalan sekitar 80 detik. Tekan R untuk mengulang.</p></div></div>
 <div class="card" id="introCard"><div class="in">
   <h2 class="ct">Temu kembali citra motif tenun ikat Sikka</h2>
   <p>Pengaruh koreksi warna Gray-World pada histogram HSV, ResNet-18 pralatih, dan ResNet-18 fine-tuned saat cahaya foto berubah.</p>
@@ -950,9 +950,10 @@ function initGame(){
   new IntersectionObserver((en, ob) => { if (en[0].isIntersecting){ ob.disconnect(); gameRound(); } }, {rootMargin:"400px"}).observe($("#gamesec"));
   gameScore();
 }
-function gameRound(){
+function gameRound(fixQ, fixV){
   const vs = D.variants.filter(v => v !== "asli");
-  GAME.q = Math.floor(Math.random() * D.queries.length); GAME.v = vs[Math.floor(Math.random() * vs.length)]; GAME.done = false;
+  GAME.q = Number.isInteger(fixQ) ? fixQ : Math.floor(Math.random() * D.queries.length);
+  GAME.v = typeof fixV === "string" ? fixV : vs[Math.floor(Math.random() * vs.length)]; GAME.done = false;
   const ci = condIndex(GAME.v, false), truth = D.queries[GAME.q][1];
   const opts = new Set([truth]);
   ["M1", "M2", "M3"].forEach(m => opts.add(D.gallery[D.res[m][GAME.q][ci][1][0]][0]));
@@ -1072,7 +1073,7 @@ function drawChart(){
 }
 
 
-// ---------------------------------------------------------------- mode video: tur otomatis ±60 detik
+// ---------------------------------------------------------------- mode video: tur otomatis ±80 detik
 let tourId = 0, armed = false;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const scroller = () => document.body;
@@ -1138,7 +1139,7 @@ async function runTour(){
     $("#mosaic").classList.remove("in");
     card("introCard", false); await wait(250);
     $("#mosaic").classList.add("in"); curAt(innerWidth * .7, innerHeight * .75, true); $("#vcur").classList.add("on"); await wait(450);
-    cap("Dataset Motif-Sikka: 24 motif tenun ikat dari Flores, 432 foto."); await wait(1400);
+    cap("Dataset Motif-Sikka: 24 motif tenun ikat dari Flores, 432 foto."); await wait(2000);
     cap("Setiap motif bisa diperbesar untuk melihat detail tenunnya."); await loupeTour(2800); if (!alive()) throw "stop";
     cap("Satu foto kain dipilih sebagai kueri.");
     await scrollToY(yOf(document.querySelector(".picker")) - 10, 1100);
@@ -1148,13 +1149,21 @@ async function runTour(){
     await scrollToY(yOf(document.querySelector(".stage")) - 4, 1100);
     await curTo("#compare", .5, .5, 500);
     await sweep(2600); if (!alive()) throw "stop";
-    cap("Tiga model mencari motif yang sama di antara 258 foto galeri."); await wait(2000);
+    cap("Tiga model mencari motif yang sama di antara 258 foto galeri."); await wait(2200);
+    const hit1 = document.querySelector("#lane-M1 .hit");
+    if (hit1){
+      await curTo(hit1, .5, .5, 650); await curClick(); if (!alive()) throw "stop";
+      openLB("M1", +hit1.dataset.g, +hit1.dataset.r);
+      cap("Klik satu hasil untuk membandingkannya dengan kueri: hasil #1 M1 ternyata motif lain."); await wait(3400);
+      const det = document.querySelector("#lane-M1 .detail"); if (det) det.classList.remove("on");
+      await wait(300);
+    }
     const steps = [
-      ["gelap_065", false, "Cahaya diubah: foto menjadi lebih gelap.", 1800],
-      ["lampu_kuning", false, "Di bawah lampu kuning, histogram warna (M1) salah arah.", 2400],
-      ["gamma_20", false, "Gamma 2,0, kondisi paling sulit.", 1800],
-      ["lampu_kuning", true, "Gray-World menyamakan rata-rata merah, hijau, dan biru.", 2600],
-      ["asli", true, "Model fine-tuned (M3) tetap menemukan motif yang benar.", 2400],
+      ["gelap_065", false, "Cahaya diubah: foto menjadi lebih gelap.", 2400],
+      ["lampu_kuning", false, "Di bawah lampu kuning, histogram warna (M1) salah arah.", 2900],
+      ["gamma_20", false, "Gamma 2,0, kondisi paling sulit.", 2400],
+      ["lampu_kuning", true, "Gray-World menyamakan rata-rata merah, hijau, dan biru.", 3000],
+      ["asli", true, "Model fine-tuned (M3) tetap menemukan motif yang benar.", 2800],
     ];
     for (const [v, gw, t, ms] of steps){
       let used = 0;
@@ -1171,11 +1180,24 @@ async function runTour(){
     await scrollToY(yOf(document.getElementById("heat").closest(".sec")) - 20, 1100); await wait(1200);
     await curTo('#heatMode button[data-m="all"]', .5, .5, 600); await curClick(); await wait(200);
     state.heat = "all"; [...$("#heatMode").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.m === "all")); drawHeat();
-    cap("Rata-rata 86 foto uji menunjukkan pola yang sama."); await wait(2400);
+    cap("Rata-rata 86 foto uji menunjukkan pola yang sama."); await wait(2800);
     cap("Fine-tuning menaikkan mAP dari 0,35 menjadi 0,90.");
     await scrollToY(yOf(document.getElementById("chart").closest(".sec")) - 20, 1100);
     const c3 = document.querySelector('.series[data-k="M3"] circle'); if (c3){ await curTo(c3, .5, .5, 700); c3.dispatchEvent(new MouseEvent("mousemove", {bubbles:true, clientX:CUR.x, clientY:CUR.y})); } await wait(2800);
-    cap("Gray-World hanya menolong histogram warna, tidak untuk model dalam."); await wait(2600);
+    cap("Gray-World hanya menolong histogram warna, tidak untuk model dalam."); await wait(3000);
+    $("#tip").style.opacity = 0;
+    cap("Tebak motif: pengunjung bisa beradu tebak dengan ketiga model.");
+    await scrollToY(yOf($("#gamesec")) - 10, 1100);
+    const gv = "lampu_kuning", gci = condIndex(gv, false), top1 = (k, q) => D.gallery[D.res[k][q][gci][1][0]][0];
+    const gq = D.queries.findIndex((q, i) => top1("M1", i) !== q[1] && top1("M2", i) !== q[1] && top1("M3", i) === q[1]);
+    gameRound(gq >= 0 ? gq : 0, gv); await wait(1600);
+    const gbtn = document.querySelector(`.gopt[data-m="${D.queries[GAME.q][1]}"]`);
+    if (gbtn){ await curTo(gbtn, .5, .5, 650); await curClick(); if (!alive()) throw "stop"; gameAnswer(+gbtn.dataset.m, gbtn); }
+    cap("Di bawah lampu kuning, M1 dan M2 salah, M3 menebak benar."); await wait(3200);
+    cap("Jalur antar motif: rantai foto termirip menurut M3.");
+    await scrollToY(yOf($("#pathsec")) - 10, 1100);
+    await curTo("#pGo", .5, .5, 650); await curClick(); if (!alive()) throw "stop"; drawPath(); await wait(800);
+    await curTo("#path", .55, .5, 900); await wait(3000);
     cap(""); $("#vcur").classList.remove("on"); $("#tip").style.opacity = 0; card("outroCard", true); countUp();
   } catch (e) { if (e !== "stop") console.error(e); }
 }
