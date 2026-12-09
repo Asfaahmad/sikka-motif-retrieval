@@ -15,7 +15,7 @@
 html,body{margin:0;background:var(--benang);color:var(--ink);font-family:'Schibsted Grotesk',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--soga);outline-offset:2px}
+:focus-visible{outline:2px solid #E0A844;outline-offset:2px;box-shadow:0 0 0 5px #3A1714}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 
 /* ---------- hero */
@@ -39,9 +39,12 @@ button{font:inherit;cursor:pointer}
 .mosaic.in button.cur{opacity:1;outline:2px solid #fff;outline-offset:-2px}
 .mosaic img{width:100%;height:100%;object-fit:cover;display:block}
 .mosaic .pg{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
-.mcap{font-size:.76rem;color:#9C826E;margin-top:8px}
+.mrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-top:8px}
+.mrow .mcap{margin-top:0}
+.motion{flex:0 0 auto;font-size:.82rem;min-height:40px}
+.mcap{font-size:.76rem;color:#AD917C;margin-top:8px}
 .hero p{margin:14px 0 0;color:#DCC8B2;font-size:1.08rem;line-height:1.5;max-width:58ch}
-.hero .who{margin-top:16px;color:#9C826E;font-size:.86rem}
+.hero .who{margin-top:16px;color:#AD917C;font-size:.86rem}
 .ikat{height:16px;background-color:var(--indigo);
   background-image:linear-gradient(135deg,#E0A844 25%,transparent 25%),linear-gradient(225deg,#E0A844 25%,transparent 25%),
   linear-gradient(315deg,#9C5A2E 25%,transparent 25%),linear-gradient(45deg,#9C5A2E 25%,transparent 25%);
@@ -51,15 +54,15 @@ button{font:inherit;cursor:pointer}
 .picker{background:var(--indigo);padding:18px 0 22px;color:#E2D2C0}
 .picker .row{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
 .picker h2{margin:0;font-size:1rem;font-weight:700;color:#fff}
-.picker select{background:var(--indigo-2);color:#fff;border:1px solid var(--indigo-3);border-radius:6px;padding:7px 10px;font:inherit;font-size:.9rem}
-.btn-ghost{background:transparent;border:1px solid var(--indigo-3);color:#EEDFCF;border-radius:6px;padding:7px 12px;font-size:.88rem}
+.picker select{background:var(--indigo-2);color:#fff;border:1px solid var(--indigo-3);border-radius:8px;padding:0 12px;min-height:44px;font:inherit;font-size:.9rem}
+.btn-ghost{background:transparent;border:1px solid var(--indigo-3);color:#EEDFCF;border-radius:8px;padding:0 14px;min-height:44px;font-size:.9rem;display:inline-flex;align-items:center;gap:8px}
 .btn-ghost:hover{border-color:#8F6B5C}
 .strip{position:relative;display:flex;gap:8px;overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);padding:4px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--indigo-3) transparent}
 .strip button{flex:0 0 auto;width:74px;padding:0;border:0;background:none;border-radius:5px;position:relative}
 .strip img{width:74px;height:74px;object-fit:cover;border-radius:5px;display:block;opacity:.62;transition:opacity .15s, transform .15s}
 .strip button:hover img{opacity:1}
 .strip button[aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:-3px}
-.strip .tag{display:block;font-size:.68rem;color:#C2A991;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.strip .tag{display:block;font-size:.75rem;color:#C2A991;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .strip button[aria-pressed=true] .tag{color:#fff}
 
 /* ---------- stage */
@@ -71,15 +74,15 @@ button{font:inherit;cursor:pointer}
 .compare .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
 .compare .knob{position:absolute;top:50%;left:var(--cut,50%);width:34px;height:34px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);
   display:grid;place-items:center;color:var(--indigo);font-weight:800;font-size:.8rem;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none}
-.compare .lbl{position:absolute;bottom:10px;font-size:.74rem;font-weight:600;padding:3px 7px;border-radius:4px;background:rgba(42,14,11,.72);color:#fff;pointer-events:none}
+.compare .lbl{position:absolute;bottom:10px;font-size:.8rem;font-weight:600;padding:3px 7px;border-radius:4px;background:rgba(42,14,11,.72);color:#fff;pointer-events:none}
 .compare .lbl.l{left:10px}.compare .lbl.r{right:10px}
 .qmeta{font-size:.86rem;color:#CDB7A2;margin:10px 0 0;line-height:1.45}
 .qmeta b{color:#fff}
 
 .ctl{margin-top:18px}
 .ctl .lab{font-size:.82rem;color:#C2A991;margin-bottom:7px;display:flex;justify-content:space-between}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--indigo-3);background:var(--indigo-2);color:#EEDFCF;border-radius:999px;padding:6px 12px;font-size:.86rem;display:flex;align-items:center;gap:7px;transition:background .15s,border-color .15s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--indigo-3);background:var(--indigo-2);color:#EEDFCF;border-radius:999px;padding:0 14px;min-height:40px;font-size:.88rem;display:flex;align-items:center;gap:7px;transition:background .15s,border-color .15s}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
 .chip:hover{border-color:#8F6B5C}
 .chip[aria-pressed=true]{background:#fff;color:var(--indigo);border-color:#fff;font-weight:600}
@@ -100,17 +103,18 @@ button{font:inherit;cursor:pointer}
 
 .matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px;margin-top:18px;font-size:.78rem}
 .matrix .h{color:#B49A84;align-self:end;padding:2px 4px}
-.matrix button{border:1px solid var(--indigo-3);background:transparent;color:#B49A84;border-radius:6px;padding:8px;text-align:left;transition:all .2s}
+.matrix button{min-height:52px;border:1px solid var(--indigo-3);background:transparent;color:#B49A84;border-radius:6px;padding:8px;text-align:left;transition:all .2s}
 .matrix button b{display:block;font-size:1rem;color:#DCCBB8}
 .matrix button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--indigo)}
 .matrix button[aria-pressed=true] b{color:var(--mengkudu)}
 
-.play{margin-top:16px;width:100%;border:0;border-radius:10px;padding:12px;background:var(--mengkudu-2);color:#3A1714;font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:10px}
+.play{margin-top:16px;width:100%;border:0;border-radius:10px;padding:0 12px;min-height:50px;background:var(--mengkudu-2);color:#3A1714;font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:10px}
 .play:hover{background:#EBB85A}
+.play #playTxt{display:inline-flex;align-items:center;gap:8px}
 .play .pr{height:3px;background:rgba(58,23,20,.3);border-radius:2px;flex:1;max-width:120px;overflow:hidden;display:none}
 .play.on .pr{display:block}
 .play .pr i{display:block;height:100%;width:0;background:#3A1714}
-.keys{font-size:.74rem;color:#9C826E;margin-top:8px;text-align:center}
+.keys{font-size:.8rem;color:#AD917C;margin-top:8px;text-align:center}
 
 /* lanes */
 .lane{background:var(--indigo-2);border-radius:12px;padding:14px 16px 16px;margin-bottom:14px;border:1px solid var(--indigo-3)}
@@ -125,30 +129,32 @@ button{font:inherit;cursor:pointer}
 .lane .meter i{display:block;height:100%;background:var(--mc);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .lane .cnt{font-size:.78rem;color:#B49A84;margin-top:4px}
 .hits{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
-.hit{position:relative;margin:0;border:0;padding:0;background:none;text-align:left;color:inherit;transition:opacity .35s}
+.hit{min-width:0;position:relative;margin:0;border:0;padding:0;background:none;text-align:left;color:inherit;transition:opacity .35s}
 .hit .im{position:relative;border-radius:7px;overflow:hidden;aspect-ratio:1;background:var(--indigo)}
 .hit img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .35s, opacity .35s, transform .25s}
 .hit:hover img{transform:scale(1.04)}
-.hit .rk{position:absolute;top:6px;left:6px;font-size:.7rem;font-weight:700;background:rgba(42,14,11,.75);color:#fff;border-radius:4px;padding:1px 6px}
+.hit .rk{position:absolute;top:6px;left:6px;font-size:.75rem;font-weight:700;background:rgba(42,14,11,.75);color:#fff;border-radius:4px;padding:1px 6px}
 .hit .mk{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800}
 .hit.yes .mk{background:var(--ok);color:#fff}
 .hit.no .mk{background:rgba(42,14,11,.8);color:#CDB9A6}
 .hit.yes .im{box-shadow:0 0 0 2px var(--ok)}
 .hit.no img{filter:grayscale(.85) brightness(.55)}
 .hit .cap{font-size:.76rem;margin-top:6px;color:#EEDFCF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hit.no .cap{color:#9C826E}
+.hit.no .cap{color:#AD917C}
 .hit .cap em{font-style:normal;color:#B49A84;font-variant-numeric:tabular-nums}
 .hit .same{display:inline-block;font-size:.64rem;background:#fff;color:var(--indigo);border-radius:3px;padding:0 4px;margin-left:4px;font-weight:700}
 .enter{opacity:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ---------- light sections */
 .sec{padding:48px 0 8px}
 .sec h2{margin:0;font-size:1.65rem;font-weight:800;letter-spacing:-.015em;color:var(--indigo)}
 .sec .lead{margin:8px 0 22px;color:#4A3832;font-size:1.02rem;line-height:1.5;max-width:66ch}
 .toggle{display:inline-flex;border:1px solid #D7D3CB;border-radius:8px;overflow:hidden;margin-bottom:14px}
-.toggle button{border:0;background:#fff;padding:7px 14px;font-size:.86rem;color:var(--muted)}
+.toggle button{border:0;background:#fff;padding:0 16px;min-height:40px;font-size:.86rem;color:var(--muted)}
 .toggle button[aria-pressed=true]{background:var(--indigo);color:#fff}
-.heat{display:grid;grid-template-columns:190px repeat(12,1fr);gap:3px;font-size:.78rem}
+.heatwrap{overflow-x:auto;padding:4px 2px}
+.heat{min-width:860px;display:grid;grid-template-columns:190px repeat(12,1fr);gap:3px;font-size:.78rem}
 .heat .gh{text-align:center;color:var(--muted);padding:4px 0;font-weight:600}
 .heat .ch{text-align:center;color:var(--muted);padding:2px 0 6px;font-size:.72rem;line-height:1.2}
 .heat .rh{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:.84rem}
@@ -157,13 +163,13 @@ button{font:inherit;cursor:pointer}
 .heat button:hover{transform:scale(1.06)}
 .heat button.cur{outline:3px solid var(--ink);outline-offset:1px}
 .legend{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--muted);margin-top:10px}
-.legend .g{width:160px;height:8px;border-radius:4px;background:linear-gradient(90deg,#F1EEE8,var(--mengkudu))}
+.legend .g{width:160px;height:8px;border-radius:4px;background:linear-gradient(90deg,#F1EEE8,#CF9186 55%,#A24A40 55%,#6E1E18)}
 
 .chart{position:relative}
 .chart svg{width:100%;height:auto;display:block;overflow:visible}
 .chart .tip{position:absolute;pointer-events:none;background:var(--indigo);color:#fff;font-size:.8rem;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .12s;white-space:nowrap;transform:translate(-50%,-120%)}
 .lg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.lg button{border:1px solid #D7D3CB;background:#fff;border-radius:999px;padding:5px 12px;font-size:.84rem;display:flex;gap:7px;align-items:center;color:var(--ink)}
+.lg button{border:1px solid #D7D3CB;background:#fff;border-radius:999px;padding:0 14px;min-height:40px;font-size:.84rem;display:flex;gap:7px;align-items:center;color:var(--ink)}
 .lg button i{width:10px;height:10px;border-radius:50%}
 .lg button[aria-pressed=false]{opacity:.45}
 .find{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
@@ -182,13 +188,13 @@ button{font:inherit;cursor:pointer}
 html.video, html.video body{height:100%;overflow:hidden}
 html.video body{overflow-y:auto;scrollbar-width:none;cursor:none}
 html.video body::-webkit-scrollbar{display:none}
-html.video .play, html.video .keys, html.video .mcap{display:none}
+html.video .play, html.video .keys, html.video .mrow{display:none}
 .card{position:fixed;inset:0;z-index:20;background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center;
   opacity:0;pointer-events:none;transition:opacity .7s ease}
 .card.on{opacity:1;pointer-events:auto}
 .card .ikat{position:absolute;left:0;right:0;bottom:0}
 .card .in{max-width:1100px;margin:0 auto;padding:0 48px;width:100%}
-.card h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.03;letter-spacing:-.03em;margin:0;font-weight:800;max-width:16ch}
+.card .ct{font-size:clamp(2.4rem,5vw,4rem);line-height:1.03;letter-spacing:-.03em;margin:0;font-weight:800;max-width:16ch}
 .card p{color:#DCC8B2;font-size:1.15rem;line-height:1.55;margin:18px 0 0;max-width:60ch}
 .card .ppl{display:flex;gap:48px;margin-top:34px;flex-wrap:wrap}
 .card .ppl div{font-size:1.15rem;font-weight:700}
@@ -196,14 +202,14 @@ html.video .play, html.video .keys, html.video .mcap{display:none}
 .card .nums{display:flex;gap:56px;margin-top:30px;flex-wrap:wrap}
 .card .nums div{font-size:3.2rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .card .nums span{display:block;font-size:.95rem;font-weight:500;color:#DCC8B2;margin-top:8px}
-.card .small{font-size:.9rem;color:#9C826E;margin-top:34px;line-height:1.6}
+.card .small{font-size:.9rem;color:#AD917C;margin-top:34px;line-height:1.6}
 #startCard p{font-size:1rem}
 .capt{position:fixed;left:50%;bottom:34px;z-index:15;transform:translate(-50%,12px);max-width:min(980px,90vw);
   background:rgba(42,14,11,.92);color:#fff;font-size:1.35rem;font-weight:600;line-height:1.35;text-align:center;
   padding:14px 26px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .4s, transform .4s}
 .capt.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:980px){.grid,.hgrid{grid-template-columns:1fr}.heat{grid-template-columns:110px repeat(12,1fr)}.find{grid-template-columns:1fr}}
-@media (max-width:640px){.hits{grid-template-columns:repeat(3,1fr)}.hits .hit:nth-child(n+4){display:none}.heat{font-size:.6rem}}
+@media (max-width:640px){.lane header{flex-wrap:wrap}.lane .score{margin-left:0;width:100%;text-align:left;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.lane .meter{width:100%;order:3}.hits{grid-template-columns:repeat(3,1fr)}.hits .hit:nth-child(n+4){display:none}.heat{font-size:.6rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -219,7 +225,7 @@ html.video .play, html.video .keys, html.video .mcap{display:none}
     <div class="slabel"><b id="spotName"></b><span id="spotIdx"></span></div>
   </div>
   <div class="mosaic" id="mosaic" aria-label="24 motif dalam dataset"></div>
-  <div class="mcap">Arahkan kursor ke foto untuk melihat detail tenunnya. Klik untuk memakainya sebagai kueri.</div>
+  <div class="mrow"><div class="mcap">Arahkan kursor ke foto untuk melihat detail tenunnya. Klik untuk memakainya sebagai kueri.</div><button class="btn-ghost motion" id="motionBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg><span>Jeda gerakan</span></button></div>
 </div></div></header>
 <div class="ikat"></div>
 
@@ -234,7 +240,7 @@ html.video .play, html.video .keys, html.video .mcap{display:none}
 
 <section class="stage"><div class="wrap grid">
   <div>
-    <div class="compare" id="compare" aria-label="Geser untuk membandingkan foto asli dan yang dilihat model">
+    <div class="compare" id="compare" role="slider" tabindex="0" aria-label="Pembatas foto asli dan foto yang dilihat model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 persen foto asli">
       <canvas id="cvA" width="512" height="512"></canvas>
       <canvas id="cvB" class="after" width="512" height="512"></canvas>
       <div class="bar"></div><div class="knob">⇆</div>
@@ -265,18 +271,19 @@ html.video .play, html.video .keys, html.video .mcap{display:none}
       <button data-s="S2"><b>S2</b>cahaya berubah</button><button data-s="S3"><b>S3</b>cahaya + koreksi</button>
     </div>
 
-    <button class="play" id="play"><span id="playTxt">▶ Putar semua kondisi cahaya</span><span class="pr"><i id="playBar"></i></span></button>
+    <button class="play" id="play"><span id="playTxt"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg> Putar semua kondisi cahaya</span><span class="pr"><i id="playBar"></i></span></button>
     <div class="keys">Spasi untuk putar atau berhenti</div>
   </div>
 
   <div id="lanes"></div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <h2>Satu kueri di 12 kondisi</h2>
   <p class="lead" id="heatLead">AP setiap model untuk foto kueri ini pada enam variasi cahaya, tanpa dan dengan Gray-World. Klik satu kotak untuk melihat hasil pencariannya di atas.</p>
   <div class="toggle" id="heatMode"><button aria-pressed="true" data-m="q">Foto kueri ini</button><button aria-pressed="false" data-m="all">Rata-rata 86 foto uji</button></div>
-  <div class="heat" id="heat"></div>
+  <div class="heatwrap" tabindex="0" aria-label="Tabel AP 12 kondisi, bisa digeser ke samping"><div class="heat" id="heat"></div></div>
   <div class="legend"><span>AP 0</span><span class="g"></span><span>1</span></div>
 </div></section>
 
@@ -286,7 +293,7 @@ html.video .play, html.video .keys, html.video .mcap{display:none}
   <div class="lg" id="lg"></div>
   <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
   <div class="find">
-    <div style="--c:#B9770E"><b>Fine-tuning paling menentukan</b>M3 unggul di semua skenario dan hanya turun sekitar 0,02 saat cahaya berubah.</div>
+    <div style="--c:#8F5B07"><b>Fine-tuning paling menentukan</b>M3 unggul di semua skenario dan hanya turun sekitar 0,02 saat cahaya berubah.</div>
     <div style="--c:#7D6B5D"><b>Gray-World menolong M1</b>mAP histogram HSV naik 0,03 sampai 0,04 karena warna dinetralkan.</div>
     <div style="--c:#5C6A84"><b>Tidak perlu untuk model dalam</b>Efeknya tidak bermakna pada M2 dan menurunkan M3, karena foto kain Sikka didominasi warna merah.</div>
   </div>
@@ -294,16 +301,16 @@ html.video .play, html.video .keys, html.video .mcap{display:none}
 </div></section>
 
 
-<div class="card" id="startCard"><div class="in"><h1 style="font-size:2rem">Mode video siap</h1>
+<div class="card" id="startCard"><div class="in"><h2 class="ct" style="font-size:2rem">Mode video siap</h2>
   <p>Mulai rekam layar, lalu tekan Enter atau klik di mana saja. Tur berjalan sekitar 60 detik. Tekan R untuk mengulang.</p></div></div>
 <div class="card" id="introCard"><div class="in">
-  <h1>Temu kembali citra motif tenun ikat Sikka</h1>
+  <h2 class="ct">Temu kembali citra motif tenun ikat Sikka</h2>
   <p>Pengaruh koreksi warna Gray-World pada histogram HSV, ResNet-18 pralatih, dan ResNet-18 fine-tuned saat cahaya foto berubah.</p>
   <div class="ppl"><div>Ahmad Hamdan Hamidiy<span>202310370311194</span></div><div>Asfa Ahmad<span>202310370311203</span></div></div>
   <div class="small">Final Project Temu Kembali Citra. Dosen: Dr. Ir. Agus Eko Minarno. Informatika, Universitas Muhammadiyah Malang.</div>
 </div><div class="ikat"></div></div>
 <div class="card" id="outroCard"><div class="in">
-  <h1 style="font-size:2.6rem">mAP pada 86 foto uji, cahaya asli</h1>
+  <h2 class="ct" style="font-size:2.6rem">mAP pada 86 foto uji, cahaya asli</h2>
   <div class="nums"><div style="color:#E0A844">0,90<span>M3 ResNet-18 fine-tuned</span></div><div style="color:#AFC0DF">0,35<span>M2 ResNet-18 pralatih</span></div><div style="color:#C9B79C">0,11<span>M1 Histogram HSV</span></div></div>
   <p>Fine-tuning paling menentukan. Gray-World hanya menolong fitur warna sederhana.</p>
   <div class="small">Dataset Motif-Sikka (I. D. Reja, Mendeley Data V3, 2025). Ahmad Hamdan Hamidiy dan Asfa Ahmad. Coba di sikka-motif.streamlit.app</div>
@@ -352,7 +359,7 @@ setTimeout(hideCloudChrome, 3000);
 const MODELS = [
   {k:"M1", name:"Histogram HSV", sub:"warna saja, 256 dimensi", c:getComputedStyle(document.documentElement).getPropertyValue("--m1").trim(), dc:"#7D6B5D"},
   {k:"M2", name:"ResNet-18 pralatih", sub:"bobot ImageNet, tanpa pelatihan ulang", c:"#9DB0D3", dc:"#5C6A84"},
-  {k:"M3", name:"ResNet-18 fine-tuned", sub:"dilatih ulang pada 24 motif Sikka", c:"#E0A844", dc:"#B9770E"},
+  {k:"M3", name:"ResNet-18 fine-tuned", sub:"dilatih ulang pada 24 motif Sikka", c:"#E0A844", dc:"#8F5B07"},
 ];
 const VAR = {asli:["Asli","#ffffff"], gelap_065:["Gelap","#3a3a3a"], terang_135:["Terang","#fff7d6"], gamma_20:["Gamma 2,0","#6b6b6b"],
              lampu_kuning:["Lampu kuning","#F2C14E"], lampu_biru:["Lampu biru","#6E9BE8"]};
@@ -394,7 +401,13 @@ function init(){
   });
   // pembanding geser
   const cmp = $("#compare");
-  const drag = e => { const r = cmp.getBoundingClientRect(); const x = Math.min(Math.max((e.clientX - r.left)/r.width, .02), .98); cmp.style.setProperty("--cut", (x*100)+"%"); };
+  const setCut = pct => { pct = Math.min(Math.max(pct, 2), 98); cmp.style.setProperty("--cut", pct + "%");
+    cmp.setAttribute("aria-valuenow", Math.round(pct)); cmp.setAttribute("aria-valuetext", Math.round(pct) + " persen foto asli"); };
+  const drag = e => { const r = cmp.getBoundingClientRect(); setCut((e.clientX - r.left) / r.width * 100); };
+  cmp.addEventListener("keydown", e => { const now = +cmp.getAttribute("aria-valuenow");
+    const step = {ArrowLeft:-5, ArrowDown:-5, ArrowRight:5, ArrowUp:5, PageDown:-20, PageUp:20}[e.key];
+    if (step){ e.preventDefault(); e.stopPropagation(); setCut(now + step); }
+    else if (e.key === "Home"){ e.preventDefault(); setCut(2); } else if (e.key === "End"){ e.preventDefault(); setCut(98); } });
   cmp.addEventListener("pointerdown", e => { cmp.setPointerCapture(e.pointerId); drag(e); cmp.onpointermove = drag; });
   cmp.addEventListener("pointerup", () => cmp.onpointermove = null);
   // jalur model
@@ -434,6 +447,16 @@ function init(){
   sp.addEventListener("pointerleave", () => { sp.classList.remove("zoom"); spotPause(false); });
   for (let mi = 0; mi < D.motifs.length; mi++) { const im = new Image(); im.src = `img/m/${mi}.jpg`; }
   spotShow(0);
+  const mb = $("#motionBtn");
+  const setMotion = off => { motionOff = off; mb.setAttribute("aria-pressed", off);
+    mb.querySelector("span").textContent = off ? "Lanjutkan gerakan" : "Jeda gerakan";
+    mb.querySelector("svg").innerHTML = off ? '<path d="M7 4.5v15l13-7.5z"/>' : '<rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/>';
+    if (off) spotPause(true); else { spot.paused = true; spotPause(false); } };
+  mb.onclick = () => setMotion(!motionOff);
+  if (reduceMotion) setMotion(true);
+  // fokus keyboard di sorotan menghentikan pergantian motif
+  sp.addEventListener("focus", () => spotPause(true));
+  sp.addEventListener("blur", () => spotPause(false));
   window.__ready = true;
   initMarquee();
   buildStrip();
@@ -444,6 +467,7 @@ function init(){
 
 // ---------------------------------------------------------------- sorotan motif
 const spot = {i:0, layer:0, timer:null, paused:false, anim:null, prog:null};
+let motionOff = false;   // dimatikan pengguna lewat tombol, atau otomatis bila sistem meminta gerak dikurangi
 const SPOT_MS = 3600;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function spotShow(mi){
@@ -468,14 +492,15 @@ function spotShow(mi){
     if (spot.paused) spot.prog.pause();
   }
   clearTimeout(spot.timer);
-  if (!spot.paused) spot.timer = setTimeout(() => spotShow(spot.i + 1), SPOT_MS);
+  if (!spot.paused && !motionOff && !reduceMotion) spot.timer = setTimeout(() => spotShow(spot.i + 1), SPOT_MS);
 }
 function spotPause(p){
+  if (motionOff) p = true;
   if (p === spot.paused) return; spot.paused = p;
   if (p){ clearTimeout(spot.timer); spot.anim && spot.anim.pause(); spot.prog && spot.prog.pause(); }
   else { spot.anim && spot.anim.play(); spot.prog && spot.prog.play();
     const left = spot.prog ? SPOT_MS - (spot.prog.currentTime || 0) : SPOT_MS;
-    spot.timer = setTimeout(() => spotShow(spot.i + 1), Math.max(300, left)); }
+    if (!reduceMotion) spot.timer = setTimeout(() => spotShow(spot.i + 1), Math.max(300, left)); }
 }
 function useMotif(mi){
   const qi = D.queries.findIndex(q => q[1] === mi); if (qi < 0) return; stopPlay();
@@ -503,7 +528,7 @@ const marquee = {loop:false, hold:0, hover:false, last:0, speed:28};   // piksel
 function marqueeHold(ms){ marquee.hold = performance.now() + ms; }
 function marqueeTick(t){
   const el = $("#strip"), dt = marquee.last ? Math.min(t - marquee.last, 60) : 0; marquee.last = t;
-  if (el && marquee.loop && !marquee.hover && t > marquee.hold && !reduceMotion){
+  if (el && marquee.loop && !marquee.hover && !motionOff && t > marquee.hold && !reduceMotion){
     marquee.pos = (marquee.pos ?? el.scrollLeft) + marquee.speed * dt / 1000;
     const half = el.scrollWidth / 2;
     if (marquee.pos >= half) marquee.pos -= half;
@@ -581,6 +606,7 @@ function render(newQuery){
     flip(lane.querySelector(".hits"), idx.slice(0,K).map((g, r) => ({g, r, s:sc[r], yes:D.gallery[g][0] === qm, same:D.gallery[g][1] === qk})), mo.k, newQuery);
   });
   document.querySelectorAll(".detail").forEach(d => d.classList.remove("on"));
+  clearTimeout(window.__liveT); window.__liveT = setTimeout(() => { $("#live").textContent = `${VAR[state.v][0]}${state.gw ? " dengan Gray-World" : ""}, skenario ${s}. ` + MODELS.map(mo => `${mo.k} AP ${fmt(D.res[mo.k][state.q][ci][0])}`).join(", ") + "."; }, 700);
   drawHeat();
 }
 
@@ -625,15 +651,20 @@ function flip(box, items, mk, reset){
 function startPlay(){
   const seq = []; [false, true].forEach(gw => D.variants.forEach(v => seq.push([v, gw])));
   let i = 0; const dur = 1700;
-  $("#play").classList.add("on"); $("#playTxt").textContent = "❚❚ Berhenti";
+  $("#play").classList.add("on"); $("#playTxt").innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg> Berhenti';
   const tick = () => { const [v, gw] = seq[i % seq.length]; setCond(v, gw); i++;
     const bar = $("#playBar"); bar.style.transition = "none"; bar.style.width = (i/seq.length*100 % 100.01) + "%"; };
   tick(); playing = setInterval(() => { if (i >= seq.length){ stopPlay(); return; } tick(); }, dur);
 }
-function stopPlay(){ if (!playing) return; clearInterval(playing); playing = null; $("#play").classList.remove("on"); $("#playTxt").textContent = "▶ Putar semua kondisi cahaya"; }
+function stopPlay(){ if (!playing) return; clearInterval(playing); playing = null; $("#play").classList.remove("on"); $("#playTxt").innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg> Putar semua kondisi cahaya'; }
 
 // ---------------------------------------------------------------- heatmap 12 kondisi
-function heatColor(ap){ const a=[241,238,232], b=[138,43,35]; return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*ap)).join(",")})`; }
+// dua ruas warna agar angka di setiap kotak selalu kontras >= 4.5:1 (teks gelap di ruas terang, teks putih di ruas gelap)
+const HEAT_CUT = .55;
+function heatRGB(ap){ const lerp = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+  return ap < HEAT_CUT ? lerp([241,238,232], [207,145,134], ap / HEAT_CUT) : lerp([162,74,64], [110,30,24], (ap - HEAT_CUT) / (1 - HEAT_CUT)); }
+function heatText(ap){ return ap < HEAT_CUT ? "#2B1D19" : "#fff"; }
+function heatColor(ap){ return `rgb(${heatRGB(ap).join(",")})`; }
 function drawHeat(){
   if (!D) return;
   const all = state.heat === "all";
@@ -646,7 +677,7 @@ function drawHeat(){
     h += `<span class="rh"><i style="background:${m.dc}"></i>${m.k} ${m.name}</span>`;
     D.conds.forEach((c, ci) => {
       const ap = all ? D.res[m.k].reduce((s,q)=>s+q[ci][0],0)/D.res[m.k].length : D.res[m.k][state.q][ci][0];
-      h += `<button class="${ci===cur?"cur":""}" data-v="${c[0]}" data-gw="${c[1]}" style="background:${heatColor(ap)};color:${ap>.5?"#fff":"#3A2A25"}" title="${m.k}, ${VAR[c[0]][0]}${c[1]?" + Gray-World":""}: ${fmt(ap)}">${fmt(ap,2)}</button>`;
+      h += `<button class="${ci===cur?"cur":""}" data-v="${c[0]}" data-gw="${c[1]}" style="background:${heatColor(ap)};color:${heatText(ap)}" title="${m.k}, ${VAR[c[0]][0]}${c[1]?" + Gray-World":""}: ${fmt(ap)}">${fmt(ap,2)}</button>`;
     });
   });
   $("#heat").innerHTML = h;
@@ -657,17 +688,23 @@ function drawChart(){
   const S = ["S1","S2","S3","S4"], SL = {S1:"Cahaya asli", S2:"Cahaya diubah", S3:"Diubah + Gray-World", S4:"Asli + Gray-World"};
   const val = {}; MODELS.forEach(m => { val[m.k] = S.map(s => { const cis = D.conds.map((c,i)=>[c,i]).filter(([c])=>scen(c[0], !!c[1])===s).map(([,i])=>i);
     let t=0,n=0; D.res[m.k].forEach(q => cis.forEach(ci => { t+=q[ci][0]; n++; })); return t/n; }); });
-  const W=1000,H=330,L=48,R=20,T=24,B=46, x = i => L + (W-L-R)*(i+.5)/4, y = v => T + (H-T-B)*(1-v);
+  const W=Math.max(340, Math.min(1000, $("#chart").clientWidth || 1000)),H=W<600?300:330,L=44,R=16,T=24,B=46, x = i => L + (W-L-R)*(i+.5)/4, y = v => T + (H-T-B)*(1-v);
   let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="mAP tiga model pada skenario S1 sampai S4">`;
   [0,.25,.5,.75,1].forEach(t => g += `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#E4E0D8"/><text x="${L-10}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="#8A7468">${fmt(t,2)}</text>`);
-  S.forEach((s,i) => g += `<text x="${x(i)}" y="${H-22}" text-anchor="middle" font-size="14" font-weight="700" fill="#2B1D19">${s}</text><text x="${x(i)}" y="${H-5}" text-anchor="middle" font-size="12" fill="#8A7468">${SL[s]}</text>`);
+  S.forEach((s,i) => g += `<text x="${x(i)}" y="${H-22}" text-anchor="middle" font-size="14" font-weight="700" fill="#2B1D19">${s}</text><text x="${x(i)}" y="${H-5}" text-anchor="middle" font-size="12" fill="#6E5A51">${W<600 ? SL[s].replace("Gray-World","GW") : SL[s]}</text>`);
   MODELS.forEach(m => {
     const pts = val[m.k].map((v,i)=>`${x(i)},${y(v)}`).join(" ");
     g += `<g class="series" data-k="${m.k}"><polyline points="${pts}" fill="none" stroke="${m.dc}" stroke-width="3" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="ln"/>`;
     val[m.k].forEach((v,i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="${m.dc}" data-t="${m.k} ${m.name}, ${S[i]}: mAP ${fmt(v)}"/><text x="${x(i)}" y="${y(v)-12}" text-anchor="middle" font-size="12" font-weight="700" fill="${m.dc}">${fmt(v,2)}</text>`);
     g += `</g>`;
   });
+  const old = $("#chart svg"); if (old) old.remove();
   $("#chart").insertAdjacentHTML("afterbegin", g + "</svg>");
+  if (window.__chartInit){ document.querySelectorAll(".chart .ln").forEach(l => l.style.strokeDashoffset = 0);
+    document.querySelectorAll("#lg button").forEach(b => b.setAttribute("aria-pressed", "true")); return; }
+  window.__chartInit = true; window.__chartW = W;
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => {
+    const w = Math.max(340, Math.min(1000, $("#chart").clientWidth)); if (Math.abs(w - window.__chartW) > 60){ window.__chartW = w; drawChart(); } }, 200); });
   $("#lg").innerHTML = MODELS.map(m => `<button aria-pressed="true" data-k="${m.k}"><i style="background:${m.dc}"></i>${m.k} ${m.name}</button>`).join("");
   $("#lg").onclick = e => { const b = e.target.closest("button"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true";
     b.setAttribute("aria-pressed", on); document.querySelector(`.series[data-k="${b.dataset.k}"]`).style.display = on ? "" : "none"; };
