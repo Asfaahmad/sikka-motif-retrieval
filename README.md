@@ -10,7 +10,7 @@ ResNet-18 Pralatih, dan ResNet-18 Fine-Tuned pada Variasi Pencahayaan
 | Kelompok | Ahmad Hamdan Hamidiy (202310370311194), Asfa Ahmad (202310370311203) |
 | Dosen | Dr. Ir. Agus Eko Minarno |
 | Web demo | https://sikka-motif.streamlit.app/ |
-| Mode video (tur otomatis ±80 detik) | https://sikka-motif.streamlit.app/?video=1 |
+| Mode video (tur otomatis ±85 detik) | https://sikka-motif.streamlit.app/?video=1 |
 
 ## Ringkasan penelitian
 

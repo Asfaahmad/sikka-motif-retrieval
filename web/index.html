@@ -258,14 +258,20 @@ img.fade.ok{opacity:1}
 .eye figure{margin:0;border-radius:8px;overflow:hidden;aspect-ratio:1;position:relative}
 .eye figure img{width:100%;height:100%;object-fit:cover;display:block}
 .eye figcaption{position:absolute;left:8px;bottom:8px;background:rgba(42,14,11,.82);color:#fff;font-size:.78rem;border-radius:4px;padding:2px 7px}
-.hue{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:14px;padding-bottom:2px;border-bottom:1px solid #E2DBD1}
-.hue .b{flex:1;position:relative;height:100%}
-.hue .b i{position:absolute;bottom:0;left:0;right:0;border-radius:3px 3px 0 0;transition:height .45s cubic-bezier(.2,.8,.2,1)}
-.hue .b i.q{opacity:.9}
-.hue .b i.r{background:transparent!important;border:2px solid #2B1D19;border-bottom:0}
-.huelg{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;color:var(--muted);margin-top:8px}
+.huewrap{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:stretch;margin-top:16px}
+.huewrap .side{display:grid;grid-template-rows:76px 14px 76px;font-size:.74rem;font-weight:700;color:var(--muted);text-align:right}
+.huewrap .side span:first-child{align-self:end}.huewrap .side span:last-child{align-self:start}
+.hue{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.hue .b{display:grid;grid-template-rows:76px 14px 76px}
+.hue .t,.hue .u{display:flex}.hue .t{align-items:flex-end}.hue .u{align-items:flex-start}
+.hue .b i{display:block;width:100%;height:0;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.hue .b i.q{background:#8A2B23;border-radius:3px 3px 0 0}
+.hue .b i.r{background:#C9B79C;border-radius:0 0 3px 3px}
+.hue .sw{height:8px;align-self:center;border-radius:2px}
+.huelg{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;color:var(--muted);margin-top:10px}
 .huelg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.huelg i.q{background:linear-gradient(90deg,#d64,#db4,#4b6,#48d)}.huelg i.r{border:2px solid #2B1D19}
+.huelg i.q{background:#8A2B23}.huelg i.r{background:#C9B79C}
+.huelg i.sw{width:22px;height:8px;vertical-align:1px;background:linear-gradient(90deg,hsl(0,45%,56%),hsl(60,45%,56%),hsl(150,45%,56%),hsl(230,45%,56%),hsl(300,45%,56%))}
 .verdict{margin:10px 0 0;font-weight:700;font-size:.95rem}
 .note{font-size:.84rem;color:var(--muted);line-height:1.5;margin:10px 0 0}
 .note.dark{color:#CDB7A2;max-width:80ch}
@@ -401,8 +407,9 @@ footer.wrap{padding-bottom:10px}
     <div class="eye">
       <h3><span class="tg" style="background:#C9B79C">M1</span> Sebaran warna (hue) foto kueri dan hasil #1 M1</h3>
       <div class="hueboxes"><figure><img id="eyeQ" alt="Foto kueri"><figcaption>Kueri</figcaption></figure><figure><img id="eyeR" alt="Hasil pertama M1"><figcaption id="eyeRcap">Hasil #1</figcaption></figure></div>
-      <div class="hue" id="hue" role="img" aria-label="Diagram sebaran warna"></div>
-      <div class="huelg"><span><i class="q"></i>Kueri</span><span><i class="r"></i>Hasil #1 M1</span><span id="hueSim"></span></div>
+      <div class="huewrap"><div class="side" aria-hidden="true"><span>Kueri</span><span></span><span>Hasil #1</span></div>
+        <div class="hue" id="hue" role="img" aria-label="Sebaran warna kueri (atas) dan hasil pertama M1 (bawah)"></div></div>
+      <div class="huelg"><span><i class="q"></i>Kueri</span><span><i class="r"></i>Hasil #1 M1</span><span><i class="sw"></i>Warna (hue)</span><span id="hueSim"></span></div>
       <p class="verdict" id="eyeVerdict"></p>
     </div>
     <div class="eye">
@@ -474,7 +481,7 @@ footer.wrap{padding-bottom:10px}
 
 
 <div class="card" id="startCard"><div class="in"><h2 class="ct" style="font-size:2rem">Mode video siap</h2>
-  <p>Mulai rekam layar, lalu tekan Enter atau klik di mana saja. Tur berjalan sekitar 80 detik. Tekan R untuk mengulang.</p></div></div>
+  <p>Mulai rekam layar, lalu tekan Enter atau klik di mana saja. Tur berjalan sekitar 85 detik. Tekan R untuk mengulang.</p></div></div>
 <div class="card" id="introCard"><div class="in">
   <h2 class="ct">Temu kembali citra motif tenun ikat Sikka</h2>
   <p>Pengaruh koreksi warna Gray-World pada histogram HSV, ResNet-18 pralatih, dan ResNet-18 fine-tuned saat cahaya foto berubah.</p>
@@ -874,8 +881,8 @@ async function updateEyes(newQuery){
   if (tok !== eyesTok) return;   // sudah ada perubahan yang lebih baru
   const mx = Math.max(...hq, ...hr, .01);
   const hue = $("#hue");
-  if (!hue.children.length) hue.innerHTML = hq.map((_, i) => `<div class="b"><i class="q" style="background:hsl(${(i+.5)*360/HUE_BINS},65%,52%)"></i><i class="r"></i></div>`).join("");
-  [...hue.children].forEach((b, i) => { b.children[0].style.height = (hq[i]/mx*100) + "%"; b.children[1].style.height = (hr[i]/mx*100) + "%"; });
+  if (!hue.children.length) hue.innerHTML = hq.map((_, i) => `<div class="b"><div class="t"><i class="q"></i></div><span class="sw" style="background:hsl(${(i+.5)*360/HUE_BINS},45%,56%)"></span><div class="u"><i class="r"></i></div></div>`).join("");
+  [...hue.children].forEach((b, i) => { b.querySelector(".q").style.height = (hq[i]/mx*100) + "%"; b.querySelector(".r").style.height = (hr[i]/mx*100) + "%"; });
   $("#hueSim").textContent = `Skor kemiripan M1: ${fmt(sc[0])}`;
   const v = $("#eyeVerdict"); v.textContent = ok ? `Hasil #1 M1 kebetulan benar: motif ${D.motifs[q[1]]}.` : `Warnanya mirip, tapi motifnya berbeda: ${D.motifs[D.gallery[top][0]]}, bukan ${D.motifs[q[1]]}.`;
   v.style.color = ok ? "#2F7A4D" : "#8A2B23";
@@ -1073,7 +1080,7 @@ function drawChart(){
 }
 
 
-// ---------------------------------------------------------------- mode video: tur otomatis ±80 detik
+// ---------------------------------------------------------------- mode video: tur otomatis ±85 detik
 let tourId = 0, armed = false;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const scroller = () => document.body;
@@ -1171,8 +1178,12 @@ async function runTour(){
       if (gw !== state.gw){ if (used) await wait(250); await curTo("#gw .tr", .5, .5, 520); if (!alive()) throw "stop"; await curClick(); if (!alive()) throw "stop"; used += used ? 910 : 660; setCond(state.v, gw); }
       if (t) cap(t); await wait(Math.max(500, ms - used)); }
     setCond("asli", false);
-    cap("M1 hanya membandingkan warna, M3 memperhatikan bentuk motif.");
-    await scrollToY(yOf($("#eyes")) - 10, 1100); await curTo("#camH", .55, .45, 700); await wait(2900);
+    cap("Empat skenario uji: S1 asli, S2 cahaya diubah, S3 cahaya + Gray-World, S4 asli + Gray-World.");
+    await scrollToY(yOf($("#matrix")) - innerHeight * .45, 900); await curTo("#matrix", .6, .5, 650); await wait(3600);
+    cap("M1 hanya melihat sebaran warna: warna kueri dan hasil #1-nya mirip, padahal motifnya berbeda.");
+    await scrollToY(yOf($("#eyes")) - 10, 1100); await curTo("#hue", .5, .5, 700); await wait(3400);
+    cap("M3 memperhatikan bentuk motif. Area terang Grad-CAM paling memengaruhi hasilnya.");
+    await curTo("#camH", .55, .45, 700); await wait(3000);
     cap("Cara M1 menata 258 foto galeri: motif bercampur.");
     await scrollToY(yOf($("#mapsec")), 1100); await curTo('#mapMode button[data-m="M3"]', .5, .5, 700); await wait(900);
     await curClick(); if (!alive()) throw "stop"; mapSet(1); cap("Cara M3: foto bermotif sama berkumpul."); await wait(600); await curTo("#map", .78, .3, 900); await wait(2100);
