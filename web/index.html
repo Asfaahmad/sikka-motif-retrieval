@@ -187,6 +187,16 @@ button{font:inherit;cursor:pointer}
 /* ---------- mode video */
 html.video, html.video body{height:100%;overflow:hidden}
 html.video body{overflow-y:auto;scrollbar-width:none;cursor:none}
+.vcur{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transform:translate(var(--x,50vw),var(--y,60vh));
+  transition:transform .55s cubic-bezier(.3,.7,.2,1), opacity .3s}
+.vcur.live{transition:opacity .3s}
+html.video .vcur.on{opacity:1}
+.vcur svg{display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.vcur svg path{transition:transform .12s}
+.vcur.down svg{transform:scale(.88);transform-origin:3px 3px}
+.vcur .rip{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid #E0A844;opacity:0}
+.vcur.click .rip{animation:rip .5s ease-out}
+@keyframes rip{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
 html.video body::-webkit-scrollbar{display:none}
 html.video .play, html.video .keys, html.video .mrow{display:none}
 .card{position:fixed;inset:0;z-index:20;background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center;
@@ -477,6 +487,7 @@ footer.wrap{padding-bottom:10px}
   <div class="small">Dataset Motif-Sikka (I. D. Reja, Mendeley Data V3, 2025). Ahmad Hamdan Hamidiy dan Asfa Ahmad. Coba di sikka-motif.streamlit.app</div>
 </div><div class="ikat"></div></div>
 <div class="capt" id="capt"></div>
+<div class="vcur" id="vcur" aria-hidden="true"><span class="rip"></span><svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 2 L3 24 L9 18.5 L13 27.5 L17 25.8 L13 17 L21 17 Z" fill="#fff" stroke="#1d0d0b" stroke-width="2" stroke-linejoin="round"/></svg></div>
 
 <script>
 // ---------------------------------------------------------------- Streamlit component protocol (tanpa npm)
@@ -1073,13 +1084,21 @@ function sweep(dur){
   const cmp = $("#compare"), t0 = performance.now(), keys = [[0,50],[.3,14],[.7,86],[1,50]];
   return new Promise(res => { const st = t => { const k = Math.min((t-t0)/dur, 1); let i = 0; while (i < keys.length-2 && k > keys[i+1][0]) i++;
     const [a, va] = keys[i], [b, vb] = keys[i+1], u = (k-a)/(b-a), e = u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2;
-    cmp.style.setProperty("--cut", (va + (vb-va)*e) + "%"); k < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
+    const pct = va + (vb-va)*e, rr = cmp.getBoundingClientRect(); cmp.style.setProperty("--cut", pct + "%");
+    curAt(rr.left + rr.width * pct / 100, rr.top + rr.height / 2, true); k < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
 }
+const CUR = {x: 0, y: 0};
+function curAt(x, y, live){ const c = $("#vcur"); c.classList.toggle("live", !!live); CUR.x = x; CUR.y = y;
+  c.style.setProperty("--x", (x - 3) + "px"); c.style.setProperty("--y", (y - 2) + "px"); }
+async function curTo(el, ox = .5, oy = .5, ms = 560){ if (typeof el === "string") el = document.querySelector(el); if (!el) return;
+  const r = el.getBoundingClientRect(); curAt(r.left + r.width * ox, r.top + r.height * oy, false); await sleep(ms); }
+async function curClick(){ const c = $("#vcur"); c.classList.add("down"); c.classList.remove("click"); void c.offsetWidth; c.classList.add("click");
+  await sleep(140); c.classList.remove("down"); }
 function loupeTour(dur){
   const sp = $("#spot"), r = sp.getBoundingClientRect(), t0 = performance.now();
   const path = t => [r.left + r.width * (.25 + .5 * t), r.top + r.height * (.5 + .22 * Math.sin(t * Math.PI * 2))];
   return new Promise(res => { const st = t => { const k = Math.min((t - t0) / dur, 1), [x, y] = path(k);
-    sp.dispatchEvent(new PointerEvent("pointermove", {clientX:x, clientY:y, bubbles:true}));
+    sp.dispatchEvent(new PointerEvent("pointermove", {clientX:x, clientY:y, bubbles:true})); curAt(x, y, true);
     if (k < 1) requestAnimationFrame(st); else { sp.dispatchEvent(new PointerEvent("pointerleave")); res(); } }; requestAnimationFrame(st); });
 }
 function armVideo(){
@@ -1089,7 +1108,7 @@ function armVideo(){
   document.addEventListener("click", go);
   document.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
-    if (e.key.toLowerCase() === "r") { tourId++; cap(""); ["introCard","outroCard"].forEach(c => card(c, false)); card("startCard", true); }
+    if (e.key.toLowerCase() === "r") { tourId++; cap(""); $("#vcur").classList.remove("on"); ["introCard","outroCard"].forEach(c => card(c, false)); card("startCard", true); }
   });
 }
 async function runTour(){
@@ -1104,14 +1123,17 @@ async function runTour(){
     await wait(3500);
     $("#mosaic").classList.remove("in");
     card("introCard", false); await wait(250);
-    $("#mosaic").classList.add("in"); await wait(450);
+    $("#mosaic").classList.add("in"); curAt(innerWidth * .7, innerHeight * .75, true); $("#vcur").classList.add("on"); await wait(450);
     cap("Dataset Motif-Sikka: 24 motif tenun ikat dari Flores, 432 foto."); await wait(1400);
     cap("Setiap motif bisa diperbesar untuk melihat detail tenunnya."); await loupeTour(2800); if (!alive()) throw "stop";
     cap("Satu foto kain dipilih sebagai kueri.");
-    await scrollToY(yOf(document.querySelector(".picker")) - 10, 1100); await wait(1100);
+    await scrollToY(yOf(document.querySelector(".picker")) - 10, 1100);
+    pickQuery(state.q, true); await wait(450);
+    await curTo(`#strip button[data-q="${state.q}"]:not([data-copy])`, .5, .5, 550); await curClick(); await wait(300);
     cap("Kiri foto asli, kanan foto yang dilihat model.");
     await scrollToY(yOf(document.querySelector(".stage")) - 4, 1100);
-    await sweep(3000); if (!alive()) throw "stop";
+    await curTo("#compare", .5, .5, 500);
+    await sweep(2600); if (!alive()) throw "stop";
     cap("Tiga model mencari motif yang sama di antara 258 foto galeri."); await wait(2000);
     const steps = [
       ["gelap_065", false, "Cahaya diubah: foto menjadi lebih gelap.", 1800],
@@ -1120,21 +1142,27 @@ async function runTour(){
       ["lampu_kuning", true, "Gray-World menyamakan rata-rata merah, hijau, dan biru.", 2600],
       ["asli", true, "Model fine-tuned (M3) tetap menemukan motif yang benar.", 2400],
     ];
-    for (const [v, gw, t, ms] of steps){ setCond(v, gw); if (t) cap(t); await wait(ms); }
+    for (const [v, gw, t, ms] of steps){
+      let used = 0;
+      if (v !== state.v){ await curTo(`.chip[data-v="${v}"]`, .5, .5, 520); if (!alive()) throw "stop"; await curClick(); used += 660; setCond(v, state.gw); }
+      if (gw !== state.gw){ if (used) await wait(250); await curTo("#gw .tr", .5, .5, 520); if (!alive()) throw "stop"; await curClick(); used += used ? 910 : 660; setCond(state.v, gw); }
+      if (t) cap(t); await wait(Math.max(500, ms - used)); }
     setCond("asli", false);
     cap("M1 hanya membandingkan warna, M3 memperhatikan bentuk motif.");
-    await scrollToY(yOf($("#eyes")) - 10, 1100); await wait(2600);
+    await scrollToY(yOf($("#eyes")) - 10, 1100); await curTo("#camH", .55, .45, 700); await wait(2900);
     cap("Cara M1 menata 258 foto galeri: motif bercampur.");
-    await scrollToY(yOf($("#mapsec")), 1100); await wait(2200);
-    mapSet(1); cap("Cara M3: foto bermotif sama berkumpul."); await wait(2800);
+    await scrollToY(yOf($("#mapsec")), 1100); await curTo('#mapMode button[data-m="M3"]', .5, .5, 700); await wait(900);
+    await curClick(); mapSet(1); cap("Cara M3: foto bermotif sama berkumpul."); await wait(600); await curTo("#map", .78, .3, 900); await wait(2100);
     cap("AP foto kueri ini pada 12 kondisi cahaya.");
-    await scrollToY(yOf(document.getElementById("heat").closest(".sec")) - 20, 1100); await wait(2300);
+    await scrollToY(yOf(document.getElementById("heat").closest(".sec")) - 20, 1100); await wait(1200);
+    await curTo('#heatMode button[data-m="all"]', .5, .5, 600); await curClick(); await wait(200);
     state.heat = "all"; [...$("#heatMode").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.m === "all")); drawHeat();
     cap("Rata-rata 86 foto uji menunjukkan pola yang sama."); await wait(2400);
     cap("Fine-tuning menaikkan mAP dari 0,35 menjadi 0,90.");
-    await scrollToY(yOf(document.getElementById("chart").closest(".sec")) - 20, 1100); await wait(2800);
+    await scrollToY(yOf(document.getElementById("chart").closest(".sec")) - 20, 1100);
+    const c3 = document.querySelector('.series[data-k="M3"] circle'); if (c3){ await curTo(c3, .5, .5, 700); c3.dispatchEvent(new MouseEvent("mousemove", {bubbles:true, clientX:CUR.x, clientY:CUR.y})); } await wait(2800);
     cap("Gray-World hanya menolong histogram warna, tidak untuk model dalam."); await wait(2600);
-    cap(""); card("outroCard", true); countUp();
+    cap(""); $("#vcur").classList.remove("on"); $("#tip").style.opacity = 0; card("outroCard", true); countUp();
   } catch (e) { if (e !== "stop") console.error(e); }
 }
 
