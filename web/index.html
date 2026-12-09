@@ -129,7 +129,7 @@ button{font:inherit;cursor:pointer}
 .lane .meter i{display:block;height:100%;background:var(--mc);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .lane .cnt{font-size:.78rem;color:#B49A84;margin-top:4px}
 .hits{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
-.hit{min-width:0;position:relative;margin:0;border:0;padding:0;background:none;text-align:left;color:inherit;transition:opacity .35s}
+.hit{min-width:0;position:relative;margin:0;border:0;padding:0;background:none;text-align:left;color:inherit;transition:opacity .35s, transform .12s}
 .hit .im{position:relative;border-radius:7px;overflow:hidden;aspect-ratio:1;background:var(--indigo)}
 .hit img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .35s, opacity .35s, transform .25s}
 .hit:hover img{transform:scale(1.04)}
@@ -221,7 +221,8 @@ html.video .play, html.video .keys, html.video .mrow{display:none}
 .capt.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- respon tekan, shimmer, transisi */
-button,.hit,.strip button,.mosaic button{transition:transform .12s ease}
+button{transition:transform .12s ease}
+.strip button{transition:transform .12s ease}
 button:active,.strip button:active,.mosaic button:active{transform:scale(.96)}
 .hit:active{transform:scale(.97)}
 .im, .strip button, .mosaic button, .eye figure, .path figure{background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.04) 70%) #5a2a24;background-size:300% 100%;animation:shim 1.4s linear infinite}
@@ -560,7 +561,7 @@ function init(){
   sel.innerHTML = `<option value="-1">Semua motif (86 foto)</option>` +
     D.motifs.map((m,i) => `<option value="${i}">${m}</option>`).filter((_,i)=>D.queries.some(q=>q[1]===i)).join("");
   sel.onchange = buildStrip;
-  $("#rand").onclick = () => { stopPlay(); pickQuery(Math.floor(Math.random()*D.queries.length), true); };
+  $("#rand").onclick = () => { stopPlay(); if (+$("#motifSel").value >= 0){ $("#motifSel").value = -1; buildStrip(); } pickQuery(Math.floor(Math.random()*D.queries.length), true); };
   // tombol cahaya
   $("#chips").innerHTML = D.variants.map((v,i) => `<button class="chip" data-v="${v}" aria-pressed="false"><i style="background:${VAR[v][1]}"></i>${VAR[v][0]}</button>`).join("");
   $("#chips").onclick = e => { const b = e.target.closest(".chip"); if (b){ stopPlay(); setCond(b.dataset.v, state.gw); } };
@@ -569,13 +570,17 @@ function init(){
     const s = b.dataset.s, changed = s === "S2" || s === "S3";
     setCond(changed ? (state.v === "asli" ? "lampu_kuning" : state.v) : "asli", s === "S3" || s === "S4"); };
   $("#play").onclick = () => playing ? stopPlay() : startPlay();
-  document.addEventListener("keydown", e => {
-    if (e.target.tagName === "SELECT" || VIDEO) return;
+  // tombol pintas juga diterima saat fokus keyboard masih di halaman Streamlit di luar komponen ini
+  keyDocs().forEach(d => d.addEventListener("keydown", e => {
+    if (VIDEO || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (d !== document && e.key === " ") return;   // spasi di halaman luar tetap dipakai untuk scroll
+    // jangan bajak tombol saat fokus ada di kontrol (spasi/angka harus tetap bekerja normal di tombol, pilihan, dan slider)
+    if (e.target.closest && e.target.closest('button, select, input, textarea, [role="slider"], [contenteditable]') && e.key !== "Escape") return;
     if (e.key >= "1" && e.key <= "6"){ stopPlay(); setCond(D.variants[+e.key-1], state.gw); }
     else if (e.key.toLowerCase() === "g"){ stopPlay(); setCond(state.v, !state.gw); }
     else if (e.key === " "){ e.preventDefault(); playing ? stopPlay() : startPlay(); }
-    else if (e.key === "Escape") document.querySelectorAll(".detail").forEach(d => d.classList.remove("on"));
-  });
+    else if (e.key === "Escape") document.querySelectorAll(".detail").forEach(x => x.classList.remove("on"));
+  }));
   // pembanding geser
   const cmp = $("#compare");
   const setCut = pct => { pct = Math.min(Math.max(pct, 2), 98); cmp.style.setProperty("--cut", pct + "%");
@@ -858,13 +863,15 @@ function hueHist(im){ const a = im.data, h = new Float32Array(HUE_BINS); let n =
 const imgCache = {};
 function loadPixels(src){ return imgCache[src] || (imgCache[src] = new Promise(res => { const im = new Image(); im.onload = () => {
   const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); x.drawImage(im, 0, 0, 128, 128); res(x.getImageData(0, 0, 128, 128)); }; im.src = src; })); }
+let eyesTok = 0;
 async function updateEyes(newQuery){
-  if (!D) return; const ci = condIndex(state.v, state.gw), [ , idx, sc] = D.res.M1[state.q][ci], top = idx[0];
+  if (!D) return; const tok = ++eyesTok; const ci = condIndex(state.v, state.gw), [ , idx, sc] = D.res.M1[state.q][ci], top = idx[0];
   const q = D.queries[state.q], ok = D.gallery[top][0] === q[1];
   $("#eyeQ").src = $("#cvB").toDataURL("image/jpeg", .8);
   $("#eyeR").src = `img/g/${top}.jpg`; $("#eyeRcap").textContent = `Hasil #1 M1: ${D.motifs[D.gallery[top][0]]}`;
   const small = document.createElement("canvas"); small.width = small.height = 128; small.getContext("2d").drawImage($("#cvB"), 0, 0, 128, 128);
   const hq = hueHist(small.getContext("2d").getImageData(0, 0, 128, 128)), hr = hueHist(await loadPixels(`img/g/${top}.jpg`));
+  if (tok !== eyesTok) return;   // sudah ada perubahan yang lebih baru
   const mx = Math.max(...hq, ...hr, .01);
   const hue = $("#hue");
   if (!hue.children.length) hue.innerHTML = hq.map((_, i) => `<div class="b"><i class="q" style="background:hsl(${(i+.5)*360/HUE_BINS},65%,52%)"></i><i class="r"></i></div>`).join("");
@@ -1075,8 +1082,10 @@ function scrollToY(y, dur=1200){
     sc.scrollTop = from + (to-from)*e; k < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
 }
 const yOf = el => el.getBoundingClientRect().top + scroller().scrollTop;
-function cap(t){ const c = $("#capt"); if (!t){ c.classList.remove("on"); return; }
-  c.classList.remove("on"); setTimeout(() => { c.textContent = t; c.classList.add("on"); }, c.textContent ? 250 : 0); }
+function capShow(t){ return cap(t); }
+let capTimer = 0;
+function cap(t){ const c = $("#capt"); clearTimeout(capTimer); if (!t){ c.classList.remove("on"); c.textContent = ""; return; }
+  c.classList.remove("on"); capTimer = setTimeout(() => { c.textContent = t; c.classList.add("on"); }, c.textContent ? 250 : 0); }
 function countUp(){ if (reduceMotion) return; document.querySelectorAll("#outroCard .cu").forEach((el, i) => { const to = +el.dataset.to, t0 = performance.now() + i*150, dur = 1300;
   const st = t => { const k = Math.min(Math.max((t - t0) / dur, 0), 1), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e, 2); if (k < 1) requestAnimationFrame(st); }; el.textContent = "0,00"; requestAnimationFrame(st); }); }
 function card(id, on){ document.getElementById(id).classList.toggle("on", on); }
@@ -1101,19 +1110,24 @@ function loupeTour(dur){
     sp.dispatchEvent(new PointerEvent("pointermove", {clientX:x, clientY:y, bubbles:true})); curAt(x, y, true);
     if (k < 1) requestAnimationFrame(st); else { sp.dispatchEvent(new PointerEvent("pointerleave")); res(); } }; requestAnimationFrame(st); });
 }
+function keyDocs(){ const ds = [document];
+  for (const w of [window.parent, window.top]){ try { if (w && w.document && !ds.includes(w.document)) ds.push(w.document); } catch (e) {} }
+  return ds; }
 function armVideo(){
   if (armed) return; armed = true;
   card("startCard", true);
   const go = () => { if (document.getElementById("startCard").classList.contains("on")) runTour(); };
   document.addEventListener("click", go);
-  document.addEventListener("keydown", e => {
+  keyDocs().forEach(d => d.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
     if (e.key.toLowerCase() === "r") { tourId++; cap(""); $("#vcur").classList.remove("on"); ["introCard","outroCard"].forEach(c => card(c, false)); card("startCard", true); }
-  });
+  }));
 }
 async function runTour(){
   const id = ++tourId, alive = () => id === tourId;
   const wait = async ms => { await sleep(ms); if (!alive()) throw "stop"; };
+  const cap = t => { if (alive()) capShow(t); };   // tur lama yang dihentikan dengan R tidak boleh menulis keterangan lagi
+  capShow("");
   try {
     stopPlay(); state.heat = "q"; [...$("#heatMode").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.m === "q"));
     $("#motifSel").value = -1; buildStrip(); pickQuery(SHOWCASE[0] ?? 0, true); setCond("asli", false);
@@ -1144,15 +1158,15 @@ async function runTour(){
     ];
     for (const [v, gw, t, ms] of steps){
       let used = 0;
-      if (v !== state.v){ await curTo(`.chip[data-v="${v}"]`, .5, .5, 520); if (!alive()) throw "stop"; await curClick(); used += 660; setCond(v, state.gw); }
-      if (gw !== state.gw){ if (used) await wait(250); await curTo("#gw .tr", .5, .5, 520); if (!alive()) throw "stop"; await curClick(); used += used ? 910 : 660; setCond(state.v, gw); }
+      if (v !== state.v){ await curTo(`.chip[data-v="${v}"]`, .5, .5, 520); if (!alive()) throw "stop"; await curClick(); if (!alive()) throw "stop"; used += 660; setCond(v, state.gw); }
+      if (gw !== state.gw){ if (used) await wait(250); await curTo("#gw .tr", .5, .5, 520); if (!alive()) throw "stop"; await curClick(); if (!alive()) throw "stop"; used += used ? 910 : 660; setCond(state.v, gw); }
       if (t) cap(t); await wait(Math.max(500, ms - used)); }
     setCond("asli", false);
     cap("M1 hanya membandingkan warna, M3 memperhatikan bentuk motif.");
     await scrollToY(yOf($("#eyes")) - 10, 1100); await curTo("#camH", .55, .45, 700); await wait(2900);
     cap("Cara M1 menata 258 foto galeri: motif bercampur.");
     await scrollToY(yOf($("#mapsec")), 1100); await curTo('#mapMode button[data-m="M3"]', .5, .5, 700); await wait(900);
-    await curClick(); mapSet(1); cap("Cara M3: foto bermotif sama berkumpul."); await wait(600); await curTo("#map", .78, .3, 900); await wait(2100);
+    await curClick(); if (!alive()) throw "stop"; mapSet(1); cap("Cara M3: foto bermotif sama berkumpul."); await wait(600); await curTo("#map", .78, .3, 900); await wait(2100);
     cap("AP foto kueri ini pada 12 kondisi cahaya.");
     await scrollToY(yOf(document.getElementById("heat").closest(".sec")) - 20, 1100); await wait(1200);
     await curTo('#heatMode button[data-m="all"]', .5, .5, 600); await curClick(); await wait(200);
