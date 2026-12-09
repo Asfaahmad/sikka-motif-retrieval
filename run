@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Dijalankan oleh tombol "Reproducible Run" di Code Ocean.
+# Menyusun folder kerja: kode dari /code, dataset + bobot M3 dari /data, lalu menghitung ulang tabel mAP.
+set -euo pipefail
+export TORCH_HOME=/opt/torch          # bobot ImageNet M2 diunduh ke sini oleh postInstall
+# dataset dan bobot M3 dibaca dari /data; bila capsule dibuat lewat impor GitHub, dari /code
+if [ -d /data/data ]; then SRC=/data; else SRC=/code; fi
+W=/tmp/sikka
+rm -rf "$W" && mkdir -p "$W"
+cp -r /code/core.py /code/scripts "$W"/
+for d in data meta models; do ln -s "$SRC/$d" "$W/$d"; done
+python -u "$W"/scripts/reproduce.py --out /results

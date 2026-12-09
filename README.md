@@ -93,6 +93,12 @@ python scripts/reproduce.py          # tabel mAP 3 model × 4 skenario, hasil di
 Untuk membangun ulang aset web: `scripts/precompute.py` (butuh bobot ImageNet), `scripts/build_extras.py`
 (butuh `scikit-learn` dan `scipy`), dan `scripts/build_images.py`.
 
+## Code Ocean
+
+File `run` dipakai oleh tombol Reproducible Run di Code Ocean (menjalankan `scripts/reproduce.py` dan menulis
+hasil ke `/results`). Isi `environment/postInstall` disalin ke pengaturan environment capsule: skrip ini memasang
+library dengan versi dikunci dan mengunduh bobot ImageNet untuk M2.
+
 ## Dataset
 
 Folder `data/` berisi dataset **Motif-Sikka v3**: I. D. Reja, "Motif-Sikka: A curated image dataset of

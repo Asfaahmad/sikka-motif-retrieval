@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Dijalankan sekali saat environment dibangun (hasilnya disimpan di environment).
+set -e
+# 1) Library (versi dikunci agar hasil sama setiap kali dijalankan)
+pip install --no-cache-dir torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+pip install --no-cache-dir opencv-python-headless==4.10.0.84 numpy==1.26.4 pandas==2.2.3
+# 2) Bobot ImageNet untuk M2 (ResNet-18 pralatih). Saat Reproducible Run biasanya tidak ada internet,
+#    jadi bobot diunduh di sini ke /opt, yang bisa dibaca saat run.
+mkdir -p /opt/torch/hub/checkpoints
+python - <<'PY'
+import urllib.request
+urllib.request.urlretrieve("https://download.pytorch.org/models/resnet18-f37072d6.pth",
+                           "/opt/torch/hub/checkpoints/resnet18-f37072d6.pth")
+print("bobot ImageNet ResNet-18 terunduh")
+PY
