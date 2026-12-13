@@ -50,7 +50,13 @@ bermakna pada M2, dan sedikit menurunkan M3. Uji statistik lengkap ada di `meta/
 - **Satu kueri di 12 kondisi:** AP ketiga model per kondisi cahaya, untuk satu kueri atau rata-rata 86 kueri.
 - **Tebak motif:** pengguna menebak motif foto bercahaya acak, lalu dibandingkan dengan jawaban ketiga model.
 - **Jalur antar motif:** rantai foto galeri paling mirip (menurut M3) yang menghubungkan dua motif.
-- **Coba foto sendiri:** unggah foto kain; ketiga model dijalankan langsung di server.
+- **Ketepatan dan motif yang tertukar:** kurva Precision@k (k = 1–10) per skenario, dan lima pasangan motif yang
+  paling sering tertukar di lima hasil teratas tiap model (S1).
+- **Coba foto sendiri (M1, di browser):** histogram HSV 16×4×4 dihitung di browser dengan rumus yang sama persis
+  dengan OpenCV, lalu dicari 10 foto galeri termirip. Foto tidak dikirim ke server.
+- **Coba foto sendiri (tiga model, di server):** bagian unggah di bawah halaman menjalankan M1, M2, dan M3.
+- **Link yang bisa dibagikan:** tombol "Salin link" menyimpan foto kueri dan kondisi cahaya di URL
+  (`?q=10&v=gamma_20&gw=1`).
 - **Mode video** (`?video=1`): tur otomatis dengan keterangan dan kursor, untuk merekam video demo. Tekan
   Enter untuk mulai, R untuk mengulang.
 
@@ -65,11 +71,13 @@ core.py                 pipeline penelitian: baca citra, variasi cahaya, Gray-Wo
 web/index.html          tampilan interaktif (HTML + JavaScript, tanpa library tambahan)
 web/data/results.json   peringkat 86 kueri × 12 kondisi × 3 model (dari scripts/precompute.py)
 web/data/extras.json    peta t-SNE, graf kemiripan, jalur antar motif (dari scripts/build_extras.py)
+web/data/m1_gallery.json fitur M1 258 foto galeri untuk unggah foto di browser (dari scripts/build_m1_gallery.py)
 web/img/                thumbnail galeri dan kueri, foto motif, overlay Grad-CAM
 scripts/reproduce.py    reproduksi tabel mAP dan P@5, dibandingkan dengan angka laporan
 scripts/precompute.py   menghitung web/data/results.json (dicek terhadap angka laporan)
 scripts/build_extras.py menghitung peta t-SNE, Grad-CAM, dan jalur antar motif
 scripts/build_images.py membuat gambar untuk tampilan web
+scripts/build_m1_gallery.py menghitung web/data/m1_gallery.json (dicek terhadap peringkat M1 penelitian)
 meta/split_manifest.csv pembagian data: 258 train (galeri), 88 validasi, 86 test (kueri)
 meta/hasil/             hasil penelitian: ringkasan, per variasi, uji statistik, per kain, per motif
 meta/gallery_M1_M3.npz  fitur galeri M1 dan M3 yang sudah dihitung

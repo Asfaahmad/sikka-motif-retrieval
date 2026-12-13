@@ -327,6 +327,45 @@ img.fade.ok{opacity:1}
 .path .ar{flex:0 0 auto;font-size:.72rem;color:var(--muted);text-align:center;width:46px;opacity:0;animation:wup .4s ease forwards;animation-delay:calc(var(--i)*110ms)}
 .path .ar svg{display:block;margin:0 auto 2px}
 footer.wrap{padding-bottom:10px}
+/* ---------- ketepatan@k + motif tertukar + unggah foto */
+.pk{width:100%;height:auto;display:block;margin-top:4px}
+.pk text{font-size:11px;fill:#6E5A51}
+.pk path.ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.pklg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.84rem;color:var(--muted);margin-top:8px}
+.pklg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.pklg b{color:var(--ink)}
+.cfsum{margin:0 0 12px;font-size:.92rem;color:var(--ink)}
+.cf{display:grid;gap:12px}
+.cf .row{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:12px;align-items:center;opacity:0;transform:translateY(6px);animation:wup .35s ease forwards;animation-delay:calc(var(--i)*60ms)}
+.cf img{width:52px;height:52px;border-radius:6px;object-fit:cover;display:block}
+.cf .nm{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;font-weight:700;color:var(--ink)}
+.cf .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf .nm span:last-child{text-align:right}
+.cf .bar{height:6px;background:var(--kain);border-radius:3px;margin:6px 0 3px;overflow:hidden}
+.cf .bar i{display:block;height:100%;background:var(--mengkudu);border-radius:3px}
+.cf small{display:block;text-align:center;font-size:.76rem;color:var(--muted)}
+.up{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+.drop{display:grid;place-items:center;aspect-ratio:1;border:2px dashed #CDBFB1;border-radius:12px;background:#fff;cursor:pointer;position:relative;overflow:hidden;text-align:center;color:var(--muted);font-size:.92rem;padding:18px;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--mengkudu);background:#FBF5EE}
+.drop:focus-within{outline:2px solid var(--mengkudu);outline-offset:3px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.drop.has{border-style:solid;padding:0}.drop.has canvas{display:block}.drop.has .hint{display:none}
+.drop .hint b{display:block;color:var(--indigo);font-size:1rem;margin:10px 0 4px}
+.upbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.upbar .toggle{margin-bottom:0}
+.btn-line{min-height:40px;border:1px solid #D7D3CB;border-radius:8px;background:#fff;color:var(--ink);font-size:.86rem;padding:0 14px}
+.btn-line:hover{border-color:var(--indigo)}
+.upguess{font-weight:700;font-size:1.02rem;color:var(--indigo);margin:0;min-height:1.5em}
+.upguess.err{color:#8A2B23}
+.uphits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.uphits figure{margin:0;opacity:0;animation:wup .35s ease forwards;animation-delay:calc(var(--i)*40ms)}
+.uphits img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;display:block;background:var(--kain)}
+.uphits figcaption{font-size:.76rem;color:var(--ink);margin-top:4px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uphits figcaption small{display:block;color:var(--muted)}
+.uphits figure.top img{outline:3px solid var(--mengkudu-2);outline-offset:-3px}
+@media (max-width:980px){.up{grid-template-columns:1fr}.drop{max-width:420px}}
+@media (max-width:640px){.uphits{grid-template-columns:repeat(2,minmax(0,1fr))}.pk text{font-size:17px}.pk circle{r:4.5}}
 @media (max-width:980px){.eyegrid,.game{grid-template-columns:1fr}.mapbox canvas{height:440px}}
 @media (max-width:640px){.mapbox canvas{height:380px}.gres .who{grid-template-columns:1fr 1fr}.gopts{grid-template-columns:1fr}}
 @media (max-width:980px){.grid,.hgrid{grid-template-columns:minmax(0,1fr)}.grid>*,.hgrid>*{min-width:0}.heat{grid-template-columns:110px repeat(12,1fr)}.find{grid-template-columns:1fr}}
@@ -355,6 +394,7 @@ footer.wrap{padding-bottom:10px}
     <h2>Foto kueri</h2>
     <select id="motifSel" aria-label="Saring motif"></select>
     <button class="btn-ghost" id="rand">Acak foto</button>
+    <button class="btn-ghost" id="share" title="Salin link ke foto kueri dan kondisi cahaya yang sedang dipilih"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Salin link</span></button>
   </div>
   <div class="strip" id="strip" role="list"></div>
 </div></section>
@@ -477,6 +517,48 @@ footer.wrap{padding-bottom:10px}
   <div class="path" id="path"></div>
 </div></section>
 
+<section class="sec" id="deepsec"><div class="wrap">
+  <h2>Ketepatan dan motif yang tertukar</h2>
+  <p class="lead">Dua ringkasan dari hasil pencarian yang sama untuk 86 foto uji. Tidak ada perhitungan model baru di bagian ini.</p>
+  <div class="eyegrid">
+    <div class="eye">
+      <h3>Precision@k: bagian hasil teratas yang bermotif benar</h3>
+      <div class="toggle" id="pkS" role="group" aria-label="Pilih skenario"><button data-s="S1" aria-pressed="true">S1</button><button data-s="S2" aria-pressed="false">S2</button><button data-s="S3" aria-pressed="false">S3</button><button data-s="S4" aria-pressed="false">S4</button></div>
+      <svg class="pk" id="pk" viewBox="0 0 560 240" role="img" aria-label="Kurva Precision@k untuk k 1 sampai 10"></svg>
+      <div class="pklg" id="pkLg"></div>
+      <p class="note">k adalah jumlah hasil teratas yang dilihat. Nilai pada k = 5 sama dengan P@5 di laporan. S2 dan S3 adalah rata-rata lima variasi cahaya.</p>
+    </div>
+    <div class="eye">
+      <h3>Pasangan motif yang paling sering tertukar</h3>
+      <div class="toggle" id="cfM" role="group" aria-label="Pilih model"><button data-m="M1" aria-pressed="false">M1</button><button data-m="M2" aria-pressed="false">M2</button><button data-m="M3" aria-pressed="true">M3</button></div>
+      <p class="cfsum" id="cfSum"></p>
+      <div class="cf" id="cf"></div>
+      <p class="note">Dihitung pada S1 (cahaya asli). Setiap kali satu dari lima hasil teratas bermotif lain, pasangan motif itu dihitung satu kali.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="upsec"><div class="wrap">
+  <h2>Coba foto kainmu sendiri (M1)</h2>
+  <p class="lead">Unggah foto kain. Histogram warna HSV 16×4×4 (M1) dihitung langsung di browser, lalu dicari 10 foto galeri dengan warna termirip. Foto tidak dikirim ke mana pun.</p>
+  <div class="up">
+    <label class="drop" id="drop">
+      <input type="file" id="upFile" accept="image/*">
+      <span class="hint"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Pilih atau seret foto ke sini</b>JPG atau PNG</span>
+      <canvas id="upCv" width="512" height="512" aria-label="Foto yang diunggah"></canvas>
+    </label>
+    <div>
+      <div class="upbar">
+        <div class="toggle" id="upGw" role="group" aria-label="Koreksi Gray-World"><button data-gw="0" aria-pressed="true">Tanpa Gray-World</button><button data-gw="1" aria-pressed="false">Dengan Gray-World</button></div>
+        <button class="btn-line" id="upUseQ">Pakai foto kueri di atas</button>
+      </div>
+      <p class="upguess" id="upGuess" aria-live="polite">Belum ada foto.</p>
+      <div class="uphits" id="upHits"></div>
+      <p class="note">M1 hanya membandingkan warna. Di penelitian, mAP M1 pada cahaya asli hanya 0,113, jadi kain lain dengan warna serupa sering muncul di atas. Untuk membandingkan ketiga model, termasuk M3, pakai bagian “Coba dengan foto kain sendiri” di paling bawah halaman. Bagian itu menjalankan model di server, jadi pemuatan pertamanya sekitar satu menit.</p>
+    </div>
+  </div>
+</div></section>
+
 <footer class="wrap"><div class="foot" id="foot"></div></footer>
 
 
@@ -517,6 +599,7 @@ try { window.parent.addEventListener("resize", sendHeight); } catch (e) {}
 
 // ---------------------------------------------------------------- sembunyikan badge Streamlit Cloud di halaman luar
 function hideCloudChrome(){
+  if (window.top === window) return;   // dibuka langsung (bukan di dalam Streamlit): tidak ada halaman luar
   let d; try { d = window.top.document; d.body; } catch (e) { return; }
   if (!d.getElementById("sikka-hide")){
     const st = d.createElement("style"); st.id = "sikka-hide";
@@ -646,14 +729,149 @@ function init(){
   // fokus keyboard di sorotan menghentikan pergantian motif
   sp.addEventListener("focus", () => spotPause(true));
   sp.addEventListener("blur", () => spotPause(false));
+  $("#share").onclick = shareLink;
   window.__ready = true;
-  initMap(); initGame(); initPath();
+  initMap(); initGame(); initPath(); initDeep(); initUpload();
   initMarquee();
   buildStrip();
   if (VIDEO) armVideo();
   drawChart();
 }
 
+
+// ---------------------------------------------------------------- link yang bisa dibagikan (?q=..&v=..&gw=1)
+function readLink(){
+  let s = ""; try { s = window.top.location.search; } catch (e) {}
+  if (!/[?&]q=/.test(s)) s = location.search;
+  const p = new URLSearchParams(s), q = Number(p.get("q"));
+  if (!p.has("q") || !Number.isInteger(q) || q < 0 || q >= D.queries.length) return null;
+  return {q, v: D.variants.includes(p.get("v")) ? p.get("v") : "asli", gw: p.get("gw") === "1"};
+}
+async function shareLink(){
+  let base; try { base = window.top.location.origin + window.top.location.pathname; } catch (e) { base = location.href.split(/[?#]/)[0]; }
+  const url = `${base}?q=${state.q}&v=${state.v}${state.gw ? "&gw=1" : ""}`, b = $("#share"), lbl = b.querySelector("span");
+  let ok = false;
+  for (const nav of [(() => { try { return window.top.navigator; } catch (e) { return null; } })(), navigator]){
+    if (ok || !nav || !nav.clipboard) continue;
+    try { await nav.clipboard.writeText(url); ok = true; } catch (e) {}
+  }
+  if (!ok){ try { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove(); } catch (e) {} }
+  lbl.textContent = ok ? "Link disalin" : "Gagal menyalin"; b.title = url;
+  clearTimeout(b._t); b._t = setTimeout(() => lbl.textContent = "Salin link", 2000);
+}
+
+// ---------------------------------------------------------------- Precision@k dan motif yang tertukar
+const SCEN_CONDS = s => D.conds.map((c, i) => [c, i]).filter(([c]) => (s === "S1" || s === "S4" ? c[0] === "asli" : c[0] !== "asli") && c[1] === (s === "S3" || s === "S4" ? 1 : 0)).map(x => x[1]);
+const DEEP = {s:"S1", m:"M3", pk:{}, cf:{}};
+function pAtK(mk, s){
+  const key = mk + s; if (DEEP.pk[key]) return DEEP.pk[key];
+  const out = new Array(10).fill(0), cis = SCEN_CONDS(s); let n = 0;
+  cis.forEach(ci => D.queries.forEach((q, qi) => { let hit = 0;
+    D.res[mk][qi][ci][1].slice(0, 10).forEach((g, k) => { if (D.gallery[g][0] === q[1]) hit++; out[k] += hit / (k + 1); }); n++; }));
+  return DEEP.pk[key] = out.map(x => x / n);
+}
+function drawPk(){
+  const W = 560, H = 240, l = 40, r = 16, t = 12, b = 30, X = k => l + (k - 1) / 9 * (W - l - r), Y = p => t + (1 - p) * (H - t - b);
+  let g = "";
+  [0, .25, .5, .75, 1].forEach(p => g += `<line x1="${l}" x2="${W - r}" y1="${Y(p)}" y2="${Y(p)}" stroke="#ECE5DC"/><text x="${l - 8}" y="${Y(p) + 4}" text-anchor="end">${p ? fmt(p, 2) : "0"}</text>`);
+  for (let k = 1; k <= 10; k++) g += `<text x="${X(k)}" y="${H - 10}" text-anchor="middle">${k}</text>`;
+  g += `<line x1="${X(5)}" x2="${X(5)}" y1="${t}" y2="${H - b}" stroke="#B8A99A" stroke-dasharray="3 4"/><text x="${X(5) + 5}" y="${t + 10}">P@5</text>`;
+  MODELS.forEach(m => { const v = pAtK(m.k, DEEP.s);
+    g += `<path class="ln" stroke="${m.dc}" d="${v.map((p, i) => (i ? "L" : "M") + X(i + 1).toFixed(1) + " " + Y(p).toFixed(1)).join(" ")}"/>`;
+    v.forEach((p, i) => g += `<circle cx="${X(i + 1)}" cy="${Y(p)}" r="3.2" fill="#fff" stroke="${m.dc}" stroke-width="2"><title>${m.k}, k = ${i + 1}: ${fmt(p)}</title></circle>`); });
+  $("#pk").innerHTML = g;
+  $("#pkLg").innerHTML = MODELS.map(m => { const v = pAtK(m.k, DEEP.s); return `<span><i style="background:${m.dc}"></i><b>${m.k}</b> P@1 ${fmt(v[0])}, P@5 ${fmt(v[4])}, P@10 ${fmt(v[9])}</span>`; }).join("");
+}
+function confusion(mk){
+  if (DEEP.cf[mk]) return DEEP.cf[mk];
+  const ci = condIndex("asli", false), cnt = new Map(); let wrong = 0;
+  D.queries.forEach((q, qi) => D.res[mk][qi][ci][1].slice(0, K).forEach(g => { const gm = D.gallery[g][0]; if (gm === q[1]) return;
+    wrong++; const a = Math.min(gm, q[1]), b2 = Math.max(gm, q[1]), key = a * 100 + b2; cnt.set(key, (cnt.get(key) || 0) + 1); }));
+  const top = [...cnt.entries()].sort((x, y) => y[1] - x[1] || x[0] - y[0]).slice(0, 5).map(([key, n]) => [Math.floor(key / 100), key % 100, n]);
+  return DEEP.cf[mk] = {wrong, top};
+}
+function drawCf(){
+  const {wrong, top} = confusion(DEEP.m), mx = top.length ? top[0][2] : 1, tot = D.queries.length * K;
+  const firstOf = mi => D.gallery.findIndex(g => g[0] === mi);
+  $("#cfSum").innerHTML = `<b>${wrong}</b> dari ${tot} hasil teratas (${D.queries.length} kueri × ${K}) bermotif lain.`;
+  $("#cf").innerHTML = top.map(([a, b2, n], i) => `<div class="row" style="--i:${i}">
+    <img src="img/g/${firstOf(a)}.jpg" alt="${D.motifs[a]}"><div><div class="nm"><span>${D.motifs[a]}</span><span>${D.motifs[b2]}</span></div>
+    <div class="bar"><i style="width:${n / mx * 100}%"></i></div><small>tertukar ${n}×</small></div><img src="img/g/${firstOf(b2)}.jpg" alt="${D.motifs[b2]}"></div>`).join("");
+}
+function initDeep(){
+  const tg = (id, attr, fn) => $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b)); fn(b.dataset[attr]); };
+  tg("#pkS", "s", s => { DEEP.s = s; drawPk(); });
+  tg("#cfM", "m", m => { DEEP.m = m; drawCf(); });
+  drawPk(); drawCf();
+}
+
+// ---------------------------------------------------------------- unggah foto: M1 dihitung di browser (sama dengan core.hsv_hist_features)
+const UP = {src:null, gw:false, feats:null};
+function upGallery(){
+  const dec = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Float32Array(u.buffer); };
+  return UP.feats || (UP.feats = fetch("data/m1_gallery.json").then(r => r.json()).then(j => ({0: dec(j.gw0), 1: dec(j.gw1)})));
+}
+// tabel pembagi titik tetap 12-bit, persis seperti cv2.cvtColor(..., COLOR_RGB2HSV) untuk citra 8-bit
+const SDIV = new Int32Array(256), HDIV = new Int32Array(256);
+for (let i = 1; i < 256; i++){ SDIV[i] = Math.round((255 << 12) / i); HDIV[i] = Math.round((180 << 12) / (6 * i)); }
+function hsvHist(im){   // H 0–179, S dan V 0–255; potong tepi 4%; histogram 16×4×4; dinormalisasi L2
+  const a = im.data, w = im.width, h = new Float32Array(256), x0 = Math.floor(.04 * w), x1 = Math.floor(.96 * w);
+  for (let y = x0; y < x1; y++) for (let x = x0; x < x1; x++){
+    const p = (y * w + x) * 4, r = a[p], g = a[p+1], b = a[p+2], v = Math.max(r, g, b), d = v - Math.min(r, g, b);
+    const s = (d * SDIV[v] + 2048) >> 12;
+    let hh = ((v === r ? g - b : v === g ? b - r + 2 * d : r - g + 4 * d) * HDIV[d] + 2048) >> 12; if (hh < 0) hh += 180;
+    h[Math.floor(hh * 16 / 180) * 16 + (s >> 6) * 4 + (v >> 6)]++;
+  }
+  let n = 0; for (const z of h) n += z * z; n = Math.sqrt(n) || 1;
+  return h.map(z => z / n);
+}
+function upToSquare(img){   // diseragamkan ke 512×512 seperti core.decode_upload (diperkecil bertahap agar halus)
+  let c = document.createElement("canvas"), w = img.naturalWidth || img.width, hh = img.naturalHeight || img.height;
+  c.width = w; c.height = hh; c.getContext("2d").drawImage(img, 0, 0);
+  while (c.width / 2 >= 512 && c.height / 2 >= 512){ const n = document.createElement("canvas"); n.width = Math.round(c.width / 2); n.height = Math.round(c.height / 2);
+    const x = n.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, n.width, n.height); c = n; }
+  const o = document.createElement("canvas"); o.width = o.height = 512; const ox = o.getContext("2d"); ox.imageSmoothingQuality = "high"; ox.drawImage(c, 0, 0, 512, 512);
+  return ox.getImageData(0, 0, 512, 512);
+}
+function upGray(src){   // sama dengan core.gray_world: skala float32 lalu dipotong ke uint8 (bukan dibulatkan)
+  const out = new ImageData(new Uint8ClampedArray(src.data), src.width, src.height), a = out.data, n = a.length / 4, f = Math.fround;
+  let r = 0, g = 0, b = 0; for (let p = 0; p < a.length; p += 4){ r += a[p]; g += a[p+1]; b += a[p+2]; }
+  const avg = [f(r / n), f(g / n), f(b / n)], m = f((avg[0] + avg[1] + avg[2]) / 3), s = avg.map(x => f(m / Math.max(x, 1e-6)));
+  for (let p = 0; p < a.length; p += 4) for (let c = 0; c < 3; c++) a[p+c] = Math.min(255, Math.floor(f(a[p+c] * s[c])));
+  return out;
+}
+async function upRun(){
+  if (!UP.src) return;
+  const im = UP.gw ? upGray(UP.src) : UP.src;
+  $("#upCv").getContext("2d").putImageData(im, 0, 0); $("#drop").classList.add("has");
+  const guess = $("#upGuess"); guess.classList.remove("err"); guess.textContent = "Menghitung histogram warna…";
+  const G = (await upGallery())[UP.gw ? 1 : 0], f = hsvHist(im), n = D.gallery.length, sc = new Float32Array(n);
+  for (let i = 0; i < n; i++){ let s = 0; const o = i * 256; for (let k = 0; k < 256; k++) s += f[k] * G[o + k]; sc[i] = s; }
+  const top = [...sc.keys()].sort((x, y) => sc[y] - sc[x] || x - y).slice(0, 10);
+  const votes = {}; top.slice(0, 5).forEach((g, r) => { const m = D.gallery[g][0]; votes[m] = (votes[m] || 0) + 10 - r; });
+  const best = +Object.keys(votes).sort((x, y) => votes[y] - votes[x])[0];
+  guess.innerHTML = `Tebakan M1: motif <b>${D.motifs[best]}</b> (paling sering di lima hasil teratas)`;
+  $("#upHits").innerHTML = top.map((g, r) => `<figure class="${r === 0 ? "top" : ""}" style="--i:${r}"><img src="img/g/${g}.jpg" alt="${D.motifs[D.gallery[g][0]]}"><figcaption>${r + 1}. ${D.motifs[D.gallery[g][0]]}<small>skor ${fmt(sc[g])}</small></figcaption></figure>`).join("");
+}
+function upLoadFile(file){
+  const guess = $("#upGuess");
+  if (!file || !/^image\//.test(file.type)){ guess.textContent = "File ini bukan gambar. Pilih foto JPG atau PNG."; guess.classList.add("err"); return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => { UP.src = upToSquare(img); URL.revokeObjectURL(url); upRun(); };
+  img.onerror = () => { URL.revokeObjectURL(url); guess.textContent = "Foto tidak bisa dibaca. Coba file JPG atau PNG lain."; guess.classList.add("err"); };
+  img.src = url;
+}
+function initUpload(){
+  const drop = $("#drop");
+  $("#upFile").onchange = e => upLoadFile(e.target.files[0]);
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => upLoadFile(e.dataTransfer.files[0]));
+  $("#upGw").onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    [...$("#upGw").children].forEach(x => x.setAttribute("aria-pressed", x === b)); UP.gw = b.dataset.gw === "1"; upRun(); };
+  $("#upUseQ").onclick = () => { if (!srcPixels) return; UP.src = new ImageData(new Uint8ClampedArray(srcPixels.data), 512, 512); upRun(); };
+}
 
 // ---------------------------------------------------------------- sorotan motif
 const spot = {i:0, layer:0, timer:null, paused:false, anim:null, prog:null};
@@ -710,7 +928,12 @@ function buildStrip(){
   $("#strip").innerHTML = ids.map(i => item(i, false)).join("") + (loop ? ids.map(i => item(i, true)).join("") : "");
   $("#strip").scrollLeft = 0; marquee.loop = loop;
   $("#strip").onclick = e => { const b = e.target.closest("button"); if (b){ stopPlay(); pickQuery(+b.dataset.q); marqueeHold(5000); } };
-  if (!srcPixels) pickQuery(ids[0]);
+  if (!srcPixels){
+    const L = VIDEO ? null : readLink();
+    if (L){ state.v = L.v; state.gw = L.gw; pickQuery(L.q, true);
+      setTimeout(() => document.querySelector(".stage").scrollIntoView({behavior:"smooth", block:"start"}), 700); }
+    else pickQuery(ids[0]);
+  }
 }
 
 // ---------------------------------------------------------------- strip kueri bergulir otomatis
